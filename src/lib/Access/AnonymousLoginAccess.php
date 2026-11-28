@@ -83,7 +83,7 @@ readonly class AnonymousLoginAccess
                     if ($limitation->getIdentifier() !== 'SiteAccess') {
                         continue;
                     }
-                    $existing = array_map('strval', $limitation->limitationValues);
+                    $existing = array_values(array_map('strval', $limitation->limitationValues));
                     $values = self::values($existing, $before, $after);
                     if ($this->siteAccesses !== null) {
                         $values = self::onlyKnown($values, array_map(static fn ($siteAccess): string => $siteAccess->name, iterator_to_array($this->siteAccesses->getAll(), false)));

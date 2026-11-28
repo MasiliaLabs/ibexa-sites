@@ -25,6 +25,12 @@
         "security": "https://github.com/MasiliaLabs/ibexa-sites/security/policy"
     },
     "type": "ibexa-bundle",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
+        }
+    ],
     "require": {
         "php": ">=8.3",
         "doctrine/doctrine-bundle": "^2.13",
@@ -48,9 +54,10 @@
         "symfony/security-csrf": "^7.4"
     },
     "require-dev": {
+        "masilia/ibexa-dev-tools": "^0.1",
         "phpstan/phpstan": "^2.1",
-        "symfony/cache": "^7.4",
-        "phpunit/phpunit": "^11.5"
+        "phpunit/phpunit": "^11.5",
+        "symfony/cache": "^7.4"
     },
     "autoload": {
         "psr-4": {

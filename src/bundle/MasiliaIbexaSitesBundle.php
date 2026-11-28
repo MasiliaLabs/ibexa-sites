@@ -37,7 +37,8 @@ final class MasiliaIbexaSitesBundle extends Bundle
 
         // Ibexa builds the siteaccess matcher by class name: it is given the sites here (see RegistryMatcher::useSites()).
         if ($this->container !== null && $this->container->has(SiteSnapshot::class)) {
-            RegistryMatcher::useSites($this->container->get(SiteSnapshot::class));
+            $snapshot = $this->container->get(SiteSnapshot::class);
+            RegistryMatcher::useSites($snapshot instanceof SiteSnapshot ? $snapshot : null);
         }
     }
 

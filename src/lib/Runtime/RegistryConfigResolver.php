@@ -37,7 +37,7 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
         $found = $scope === null ? null : $this->sites->bySiteaccess($scope);
         if ($found !== null) {
             [$site, $definition] = $found;
-            $value = $this->answer($site, $definition, $site->isAdmin((string) $scope), $paramName, $namespace);
+            $value = $this->answer($site, $definition, $site->isAdmin($scope), $paramName, $namespace);
         } else {
             // The scope can be the group of a site too (what the siteaccesses of the site share).
             $site = $scope === null ? null : $this->sites->byIdentifier($scope);

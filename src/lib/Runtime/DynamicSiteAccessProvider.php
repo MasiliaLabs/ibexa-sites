@@ -38,6 +38,7 @@ final readonly class DynamicSiteAccessProvider implements SiteAccessProviderInte
         );
     }
 
+    /** @return Traversable<int, SiteAccess> */
     public function getSiteAccesses(): Traversable
     {
         foreach ($this->sites->active() as $site) {
