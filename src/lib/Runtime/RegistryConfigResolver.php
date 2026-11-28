@@ -34,14 +34,17 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
     public function getParameter(string $paramName, ?string $namespace = null, ?string $scope = null)
     {
         $scope ??= $this->siteAccess?->name;
-        $found = $scope === null ? null : $this->sites->bySiteaccess($scope);
-        if ($found !== null) {
-            [$site, $definition] = $found;
-            $value = $this->answer($site, $definition, $site->isAdmin($scope), $paramName, $namespace);
-        } else {
-            // The scope can be the group of a site too (what the siteaccesses of the site share).
-            $site = $scope === null ? null : $this->sites->byIdentifier($scope);
-            $value = $site === null ? null : $this->answer($site, null, false, $paramName, $namespace);
+        $value = null;
+        if ($scope !== null) {
+            $found = $this->sites->bySiteaccess($scope);
+            if ($found !== null) {
+                [$site, $definition] = $found;
+                $value = $this->answer($site, $definition, $site->isAdmin($scope), $paramName, $namespace);
+            } else {
+                // The scope can be the group of a site too (what the siteaccesses of the site share).
+                $site = $this->sites->byIdentifier($scope);
+                $value = $site === null ? null : $this->answer($site, null, false, $paramName, $namespace);
+            }
         }
         if ($value === null) {
             throw new ParameterNotFoundException($paramName, $namespace ?? $this->defaultNamespace, [$scope]);
