@@ -14,6 +14,8 @@ use Throwable;
 /**
  * The sites the project declares in its YAML, described the way the registry keeps them: one per siteaccess group, with what the
  * configuration resolves for its siteaccesses in this environment (the hosts come from the environment variables).
+ *
+ * @internal
  */
 readonly class StaticSites
 {

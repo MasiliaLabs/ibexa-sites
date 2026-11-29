@@ -7,6 +7,8 @@ namespace Masilia\IbexaSites\Runtime;
 /**
  * Which siteaccesses have a language as their own, the table Ibexa compiles for its translation helper (the language switcher, the
  * alternate links): the project's, plus the siteaccesses of the sites of the registry.
+ *
+ * @internal
  */
 final class SiteaccessesByLanguage
 {

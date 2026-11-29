@@ -17,6 +17,8 @@ use Psr\Log\LoggerInterface;
  * CRC32 of their names), and a siteaccess that is not in it sends every visitor to the login page. So an active site is added to
  * that list, and a site that is no longer served is taken out, whoever makes the change (it is done with the rights of the system).
  * A role with no such list lets everyone in already: nothing is touched.
+ *
+ * @internal
  */
 readonly class AnonymousLoginAccess
 {

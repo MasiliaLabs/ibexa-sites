@@ -14,6 +14,8 @@ use Masilia\Contracts\IbexaSites\SiteStatus;
  * they come from the address and from the server, so that a change cannot also serve a site by the way.
  *
  * The values are not checked here (the registry does it, field by field): what the script wrote is kept as far as it can be.
+ *
+ * @internal
  */
 final class SiteInput
 {

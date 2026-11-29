@@ -13,7 +13,11 @@ use Masilia\IbexaSites\Persistence\SiteReader;
 use Masilia\IbexaSites\Runtime\DefaultSiteaccess;
 use Masilia\IbexaSites\Validation\SiteFacts;
 
-/** The platform settings in the database: validated against what exists, and the run time told to forget what it had read. */
+/**
+ * The platform settings in the database: validated against what exists, and the run time told to forget what it had read.
+ *
+ * @internal
+ */
 readonly class DoctrineSiteSettings implements SiteSettings
 {
     public function __construct(

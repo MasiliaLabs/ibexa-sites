@@ -12,6 +12,8 @@ use Throwable;
 /**
  * The siteaccess that answers when no host matches: the one chosen in the registry when it is still there, the project's own
  * ("default_siteaccess" of the YAML) otherwise. Read once per request from a cache, and never failing.
+ *
+ * @internal
  */
 final class DefaultSiteaccess
 {

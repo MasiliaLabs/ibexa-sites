@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaSites\Validation;
 
-/** What the validation asks Ibexa and the project about: the facts a site must agree with. */
+/**
+ * What the validation asks Ibexa and the project about: the facts a site must agree with.
+ *
+ * @internal
+ */
 interface SiteFacts
 {
     public function locationExists(int $locationId): bool;

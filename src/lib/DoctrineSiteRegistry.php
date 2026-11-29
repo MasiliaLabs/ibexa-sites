@@ -20,7 +20,11 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use RuntimeException;
 use Throwable;
 
-/** The registry in the database: every write is validated, kept in one transaction, and announced. */
+/**
+ * The registry in the database: every write is validated, kept in one transaction, and announced.
+ *
+ * @internal
+ */
 readonly class DoctrineSiteRegistry implements SiteRegistry
 {
     public function __construct(

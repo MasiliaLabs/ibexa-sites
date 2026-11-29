@@ -17,6 +17,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Takes the sites of the project's YAML into the registry, as drafts: nothing changes for the visitors until the YAML lets go of a
  * site and the draft is activated. The hosts are those of the environment the command runs in.
+ *
+ * @internal
  */
 #[AsCommand(name: 'masilia:sites:import-static', description: 'Describe the sites declared in the YAML in the registry, as drafts')]
 final class ImportStaticSitesCommand extends Command

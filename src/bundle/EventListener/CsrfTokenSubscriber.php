@@ -18,6 +18,8 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
  * The CSRF protection of the sites page's own requests, the way Ibexa's REST layer does it: the token the admin page carries (its
  * CSRF-Token meta tag) comes back in the X-CSRF-Token header and is checked against the same intention. It answers 403 before a
  * write of the sites API runs.
+ *
+ * @internal
  */
 final readonly class CsrfTokenSubscriber implements EventSubscriberInterface
 {

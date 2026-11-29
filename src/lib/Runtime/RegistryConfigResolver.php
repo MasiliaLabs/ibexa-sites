@@ -16,6 +16,8 @@ use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
  * admins), and for the fronts the root of the tree, the design, the siteaccesses of the translations and the layout of
  * masilia/ibexa-blocks. Everything else comes from the groups of the siteaccess (see DynamicSiteAccessProvider), so
  * this answers "not found" for it, and for every siteaccess the project declares: they are the static resolvers' business.
+ *
+ * @internal
  */
 final class RegistryConfigResolver implements ConfigResolverInterface, SiteAccessAware
 {

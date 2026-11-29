@@ -8,7 +8,11 @@ use Doctrine\ORM\EntityManagerInterface;
 use Masilia\Contracts\IbexaSites\Site;
 use Masilia\IbexaSites\Persistence\Entity\SiteRecord;
 
-/** Reads the sites from the database, and nothing else: what the run time needs depends on it, not on the whole registry. */
+/**
+ * Reads the sites from the database, and nothing else: what the run time needs depends on it, not on the whole registry.
+ *
+ * @internal
+ */
 readonly class SiteReader
 {
     public function __construct(private EntityManagerInterface $entities)

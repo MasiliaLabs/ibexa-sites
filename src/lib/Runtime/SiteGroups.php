@@ -12,6 +12,8 @@ use Masilia\Contracts\IbexaSites\Site;
  *
  * Ibexa compiles the groups into its container (about fifteen services receive them): the same table, completed, is given to those
  * services by a compiler pass, so that a siteaccess of the registry is known to them like any other.
+ *
+ * @internal
  */
 final class SiteGroups
 {

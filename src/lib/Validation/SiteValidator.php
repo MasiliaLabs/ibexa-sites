@@ -14,6 +14,8 @@ use Masilia\Contracts\IbexaSites\SiteInvalid;
  *
  * A draft may carry the name, the hosts and the root of what the project still declares in its YAML (that is how a site is taken
  * over from the YAML); only a site that is served must not clash with it.
+ *
+ * @internal
  */
 readonly class SiteValidator
 {

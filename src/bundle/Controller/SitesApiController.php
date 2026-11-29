@@ -26,6 +26,8 @@ use Throwable;
  * What the scripts of the sites page ask for, as JSON: the sites with the choices to make one, a check of a site field by field,
  * and the writes. Seen with masilia_site/view, changed with masilia_site/manage. A write carries the CSRF token of the page in the
  * X-CSRF-Token header (see CsrfTokenSubscriber).
+ *
+ * @internal
  */
 #[Route('/api/masilia/sites')]
 final class SitesApiController extends Controller

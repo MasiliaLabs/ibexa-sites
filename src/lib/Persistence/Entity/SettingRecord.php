@@ -6,7 +6,11 @@ namespace Masilia\IbexaSites\Persistence\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-/** A platform setting (table masilia_setting): a name and a value. */
+/**
+ * A platform setting (table masilia_setting): a name and a value.
+ *
+ * @internal
+ */
 #[ORM\Entity]
 #[ORM\Table(name: 'masilia_setting')]
 class SettingRecord
