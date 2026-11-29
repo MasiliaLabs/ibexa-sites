@@ -38,8 +38,8 @@ final class ImportStaticSitesCommand extends Command
         $skipped = [];
         $failed = false;
         foreach ($this->static->all($skipped) as $site) {
-            $io->section(sprintf('%s (root %d, design %s%s)', $site->identifier, $site->rootLocationId, $site->design, $site->sessionCookieDomain === null ? '' : ', cookie ' . $site->sessionCookieDomain));
-            $io->listing(array_map(static fn ($s): string => sprintf('%s  %s  %s%s', $s->name, implode(' → ', $s->languages), $s->host, $s->uriPrefix === null ? '' : '/' . $s->uriPrefix), $site->siteaccesses));
+            $io->section(sprintf('%s (root %d, design %s%s)', $site->identifier, $site->rootLocationId, $site->design, $site->sessionCookieDomain === null ? '' : ', cookie '.$site->sessionCookieDomain));
+            $io->listing(array_map(static fn ($s): string => sprintf('%s  %s  %s%s', $s->name, implode(' → ', $s->languages), $s->host, $s->uriPrefix === null ? '' : '/'.$s->uriPrefix), $site->siteaccesses));
             if ($this->registry->find($site->identifier) !== null) {
                 $io->note('Already in the registry: left as it is.');
                 continue;

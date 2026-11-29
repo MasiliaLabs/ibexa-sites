@@ -23,11 +23,11 @@ readonly class StaticSites
      */
     public function __construct(
         private ConfigResolverInterface $config,
-        #[Autowire('%ibexa.site_access.groups%')]
+        #[Autowire(param: 'ibexa.site_access.groups')]
         private array $groups,
-        #[Autowire('%ibexa.site_access.match_config%')]
+        #[Autowire(param: 'ibexa.site_access.match_config')]
         private array $matchConfig,
-        #[Autowire('%admin_group_name%')]
+        #[Autowire(param: 'admin_group_name')]
         private string $adminGroup,
     ) {
     }
@@ -57,7 +57,7 @@ readonly class StaticSites
                     $skipped[] = sprintf('%s: the siteaccess "%s" has no languages.', $group, $member);
                     continue 2;
                 }
-                $definitions[] = new SiteAccessDefinition($member, array_values(array_map('strval', $languages)), $addresses[$member]['host'], $addresses[$member]['prefix']);
+                $definitions[] = new SiteAccessDefinition($member, array_values(array_map(strval(...), $languages)), $addresses[$member]['host'], $addresses[$member]['prefix']);
             }
             $root = $this->value('content.tree_root.location_id', $members[0]);
             $design = $this->value('design', $members[0]);

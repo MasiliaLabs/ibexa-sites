@@ -15,10 +15,10 @@ final class IbexaSiteFactsTest extends TestCase
     public function testAGroupDeclaredEmptyIsNotReservedButTheOthersAre(): void
     {
         $facts = new IbexaSiteFacts(
-            $this->createMock(LocationService::class),
-            $this->createMock(\Ibexa\Contracts\Core\Repository\ContentService::class),
-            $this->createMock(LanguageService::class),
-            $this->createMock(ConfigResolverInterface::class),
+            $this->createStub(LocationService::class),
+            $this->createStub(\Ibexa\Contracts\Core\Repository\ContentService::class),
+            $this->createStub(LanguageService::class),
+            $this->createStub(ConfigResolverInterface::class),
             [],
             ['front_group' => ['shop'], 'shop_group' => ['shop'], 'taken_over_group' => []],
             ['shop'],

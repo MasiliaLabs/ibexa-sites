@@ -7,6 +7,7 @@ namespace Masilia\IbexaSites\Runtime;
 use Ibexa\Core\MVC\Symfony\Routing\SimplifiedRequest;
 use Ibexa\Core\MVC\Symfony\SiteAccess\URILexer;
 use Ibexa\Core\MVC\Symfony\SiteAccess\VersatileMatcher;
+use LogicException;
 
 /**
  * Tells which siteaccess a request is for from the hosts (and path prefixes) of the active sites, and the other way round for
@@ -34,7 +35,7 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
 
     private function sites(): SiteSnapshot
     {
-        return self::$snapshot ?? throw new \LogicException('The sites of the registry are not available to the siteaccess matcher.');
+        return self::$snapshot ?? throw new LogicException('The sites of the registry are not available to the siteaccess matcher.');
     }
 
     public function setRequest(SimplifiedRequest $request): void
@@ -66,7 +67,7 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
                 if ($siteaccess->uriPrefix === null) {
                     $bare ??= $siteaccess->name;
                 } elseif ($siteaccess->uriPrefix === $first) {
-                    $this->prefix = '/' . $first;
+                    $this->prefix = '/'.$first;
 
                     return $siteaccess->name;
                 }
@@ -87,7 +88,7 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
         $reverse = clone $this;
         $reverse->request = clone $this->request;
         $reverse->request->setHost($siteaccess->host);
-        $reverse->prefix = $siteaccess->uriPrefix === null ? '' : '/' . $siteaccess->uriPrefix;
+        $reverse->prefix = $siteaccess->uriPrefix === null ? '' : '/'.$siteaccess->uriPrefix;
         // The path of the request is the one without any prefix: the new one is added to links.
         $reverse->request->setPathinfo($this->analyseURI((string) $this->request->getPathInfo()));
 
@@ -103,7 +104,7 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
             return '/';
         }
 
-        return str_starts_with($uri, $this->prefix . '/') ? substr($uri, strlen($this->prefix)) : $uri;
+        return str_starts_with($uri, $this->prefix.'/') ? substr($uri, strlen($this->prefix)) : $uri;
     }
 
     public function analyseLink($linkUri): string
@@ -119,6 +120,6 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
             $linkUri = substr($linkUri, 0, $position);
         }
 
-        return $this->prefix . $joining . $linkUri . $query;
+        return $this->prefix.$joining.$linkUri.$query;
     }
 }

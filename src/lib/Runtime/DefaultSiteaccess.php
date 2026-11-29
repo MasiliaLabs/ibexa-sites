@@ -15,8 +15,8 @@ use Throwable;
  */
 final class DefaultSiteaccess
 {
-    public const SETTING = 'default_siteaccess';
-    private const KEY = 'masilia_default_siteaccess';
+    public const string SETTING = 'default_siteaccess';
+    private const string KEY = 'masilia_default_siteaccess';
 
     private ?string $stored = null;
     private bool $loaded = false;
@@ -26,7 +26,7 @@ final class DefaultSiteaccess
         private readonly SettingReader $settings,
         private readonly SiteSnapshot $sites,
         private readonly CacheItemPoolInterface $cache,
-        #[Autowire('%ibexa.site_access.list%')]
+        #[Autowire(param: 'ibexa.site_access.list')]
         private readonly array $static,
     ) {
     }

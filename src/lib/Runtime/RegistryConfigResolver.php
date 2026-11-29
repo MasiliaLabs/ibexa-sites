@@ -59,7 +59,7 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
         if ($namespace === 'masilia_ibexa_sites') {
             return match ($paramName) {
                 'site_name' => $site->name,
-                'site_url' => $isAdmin || $site->siteaccesses === [] ? null : 'https://' . $site->siteaccesses[0]->host,
+                'site_url' => $isAdmin || $site->siteaccesses === [] ? null : 'https://'.$site->siteaccesses[0]->host,
                 'site_email' => $site->email,
                 'site_address' => $site->address,
                 default => null,
@@ -76,7 +76,7 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
             return $site->varDir;
         }
         if ($paramName === 'session') {
-            return $site->sessionCookieDomain === null ? null : ['name' => 'IBX_SESSION_ID_' . md5($site->identifier), 'cookie_domain' => $site->sessionCookieDomain];
+            return $site->sessionCookieDomain === null ? null : ['name' => 'IBX_SESSION_ID_'.md5($site->identifier), 'cookie_domain' => $site->sessionCookieDomain];
         }
         if ($paramName === 'languages') {
             return $definition?->languages;

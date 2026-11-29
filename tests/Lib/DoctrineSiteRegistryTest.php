@@ -19,6 +19,7 @@ use Masilia\IbexaSites\Persistence\SiteReader;
 use Masilia\IbexaSites\Validation\SiteValidator;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use RuntimeException;
 
 /** The registry on a real (in memory) database: what is written is read back, validated, and announced. */
 final class DoctrineSiteRegistryTest extends TestCase
@@ -26,7 +27,7 @@ final class DoctrineSiteRegistryTest extends TestCase
     /** @var list<SiteChanged> */
     private array $events = [];
     private DoctrineSiteRegistry $registry;
-    private string|null $default = null;
+    private ?string $default = null;
     private SiteSettings $settings;
     private bool $failOnEvents = false;
 
@@ -34,7 +35,7 @@ final class DoctrineSiteRegistryTest extends TestCase
     {
         $entities = new EntityManager(
             DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]),
-            ORMSetup::createAttributeMetadataConfiguration([__DIR__ . '/../../src/lib/Persistence/Entity'], true),
+            ORMSetup::createAttributeMetadataConfiguration([__DIR__.'/../../src/lib/Persistence/Entity'], true),
         );
         (new SchemaTool($entities))->createSchema([$entities->getClassMetadata(SiteRecord::class)]);
         $this->events = [];
@@ -42,7 +43,7 @@ final class DoctrineSiteRegistryTest extends TestCase
         $dispatcher = $this->createMock(EventDispatcherInterface::class);
         $dispatcher->method('dispatch')->willReturnCallback(function (object $event): object {
             if ($this->failOnEvents) {
-                throw new \RuntimeException('the role refused');
+                throw new RuntimeException('the role refused');
             }
             $this->events[] = $event;
 
@@ -50,8 +51,8 @@ final class DoctrineSiteRegistryTest extends TestCase
         });
         $this->default = null;
         $self = $this;
-        $this->settings = new class($self) implements SiteSettings {
-            public function __construct(private readonly DoctrineSiteRegistryTest $test)
+        $this->settings = new readonly class($self) implements SiteSettings {
+            public function __construct(private DoctrineSiteRegistryTest $test)
             {
             }
 
@@ -81,7 +82,7 @@ final class DoctrineSiteRegistryTest extends TestCase
         try {
             $this->registry->update(SiteBuilder::site(['adminSiteaccess' => 'admin', 'name' => 'Renamed']));
             self::fail('the failure goes on');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             self::assertStringContainsString('was not changed: the role refused', $e->getMessage());
         }
 

@@ -31,7 +31,7 @@ final class DoctrineSiteSettingsTest extends TestCase
     {
         $this->entities = new EntityManager(
             DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]),
-            ORMSetup::createAttributeMetadataConfiguration([__DIR__ . '/../../src/lib/Persistence/Entity'], true),
+            ORMSetup::createAttributeMetadataConfiguration([__DIR__.'/../../src/lib/Persistence/Entity'], true),
         );
         (new SchemaTool($this->entities))->createSchema([$this->entities->getClassMetadata(SiteRecord::class), $this->entities->getClassMetadata(SettingRecord::class)]);
         $reader = new SiteReader($this->entities);
@@ -67,7 +67,7 @@ final class DoctrineSiteSettingsTest extends TestCase
         foreach (['admin', 'ghost', 'demo'] as $refused) {
             try {
                 $this->settings->setDefaultSiteaccess($refused);
-                self::fail($refused . ' was accepted.');
+                self::fail($refused.' was accepted.');
             } catch (SiteInvalid $invalid) {
                 self::assertStringContainsString('can answer by default', implode(' ', $invalid->problems));
             }

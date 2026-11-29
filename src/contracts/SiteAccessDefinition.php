@@ -33,7 +33,7 @@ final readonly class SiteAccessDefinition
     {
         return new self(
             (string) $data['name'],
-            array_values(array_map('strval', (array) $data['languages'])),
+            array_values(array_map(strval(...), (array) $data['languages'])),
             (string) $data['host'],
             isset($data['uriPrefix']) && $data['uriPrefix'] !== '' ? (string) $data['uriPrefix'] : null,
         );

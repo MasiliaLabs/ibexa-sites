@@ -25,7 +25,7 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
                     'MasiliaIbexaSites' => [
                         'type' => 'attribute',
                         'is_bundle' => false,
-                        'dir' => __DIR__ . '/../../lib/Persistence/Entity',
+                        'dir' => __DIR__.'/../../lib/Persistence/Entity',
                         'prefix' => 'Masilia\IbexaSites\Persistence\Entity',
                         'alias' => 'MasiliaIbexaSites',
                     ],
@@ -34,7 +34,7 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
         ]);
         // The matcher of the registry, next to the ones the project writes: Ibexa builds it by class name for each use.
         $container->prependExtensionConfig('ibexa', [
-            'siteaccess' => ['match' => ['\\Masilia\\IbexaSites\\Runtime\\RegistryMatcher' => null]],
+            'siteaccess' => ['match' => [\Masilia\IbexaSites\Runtime\RegistryMatcher::class => null]],
         ]);
         // The texts of the sites page (React) come from the translation domain of this bundle, published to the scripts of the admin.
         $container->prependExtensionConfig('bazinga_js_translation', ['active_domains' => ['masilia_ibexa_sites']]);
@@ -47,13 +47,13 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
         ]);
         $container->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
-                'Masilia\\Bundle\\IbexaSites\\Migrations' => __DIR__ . '/../Migrations',
+                'Masilia\\Bundle\\IbexaSites\\Migrations' => __DIR__.'/../Migrations',
             ],
         ]);
     }
 
     public function load(array $configs, ContainerBuilder $container): void
     {
-        (new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config')))->load('services.yaml');
+        (new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config')))->load('services.yaml');
     }
 }

@@ -18,6 +18,6 @@ final readonly class SiteChanged
     {
         $site = $this->after ?? $this->before;
 
-        return $site === null ? '' : $site->identifier;
+        return $site->identifier ?? '';
     }
 }

@@ -12,15 +12,14 @@ namespace Masilia\Contracts\IbexaSites;
 final readonly class Site
 {
     /**
-     * @param string                    $identifier  The name of the siteaccess group ("acme_group")
-     * @param string|null               $base        A group the site takes the settings it does not set from (images, rich text, menus…), if any
-     * @param string|null               $sessionCookieDomain
-     * @param string|null               $varDir         The directory the files of the site live in, relative to the project ("var/demo"); the project's own when empty
-     * @param string|null               $layoutRemoteId The remote id of the content that holds the layout of the site (logo, footer), for masilia/ibexa-blocks
+     * @param string                     $identifier        The name of the siteaccess group ("acme_group")
+     * @param string|null                $base              A group the site takes the settings it does not set from (images, rich text, menus…), if any
+     * @param string|null                $varDir            The directory the files of the site live in, relative to the project ("var/demo"); the project's own when empty
+     * @param string|null                $layoutRemoteId    The remote id of the content that holds the layout of the site (logo, footer), for masilia/ibexa-blocks
      * @param list<SiteAccessDefinition> $siteaccesses      The front ones: what visitors see
      * @param list<SiteAccessDefinition> $adminSiteaccesses The ones editors work in (members of the admin group), same rules of address
-     * @param string|null               $email   The contact address of the site (emails, footers), if any
-     * @param string|null               $address The postal address of the site, if any
+     * @param string|null                $email             The contact address of the site (emails, footers), if any
+     * @param string|null                $address           The postal address of the site, if any
      */
     public function __construct(
         public string $identifier,
@@ -122,13 +121,13 @@ final readonly class Site
             SiteStatus::from((string) $data['status']),
             (int) $data['rootLocationId'],
             (string) $data['design'],
-            array_map(static fn (array $row): SiteAccessDefinition => SiteAccessDefinition::fromArray($row), array_values((array) $data['siteaccesses'])),
+            array_map(SiteAccessDefinition::fromArray(...), array_values((array) $data['siteaccesses'])),
             $optional('base'),
             $optional('sessionCookieDomain'),
             $optional('adminSiteaccess'),
             $optional('varDir'),
             $optional('layoutRemoteId'),
-            array_map(static fn (array $row): SiteAccessDefinition => SiteAccessDefinition::fromArray($row), array_values((array) ($data['adminSiteaccesses'] ?? []))),
+            array_map(SiteAccessDefinition::fromArray(...), array_values((array) ($data['adminSiteaccesses'] ?? []))),
             $optional('email'),
             $optional('address'),
         );

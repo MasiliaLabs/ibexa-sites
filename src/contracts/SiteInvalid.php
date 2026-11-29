@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Masilia\Contracts\IbexaSites;
 
+use InvalidArgumentException;
+
 /** A site the registry refuses, with every reason at once (the form or the assistant shows them all). */
-final class SiteInvalid extends \InvalidArgumentException
+final class SiteInvalid extends InvalidArgumentException
 {
     /**
      * @param list<string>  $problems The reasons, as sentences

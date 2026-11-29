@@ -11,17 +11,13 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: 'masilia_setting')]
 class SettingRecord
 {
-    #[ORM\Id]
-    #[ORM\Column(length: 60)]
-    private string $name;
-
-    #[ORM\Column(length: 255)]
-    private string $value;
-
-    public function __construct(string $name, string $value)
-    {
-        $this->name = $name;
-        $this->value = $value;
+    public function __construct(
+        #[ORM\Id]
+        #[ORM\Column(length: 60)]
+        private string $name,
+        #[ORM\Column(length: 255)]
+        private string $value
+    ) {
     }
 
     public function name(): string

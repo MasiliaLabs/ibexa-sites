@@ -17,7 +17,7 @@ use Throwable;
  */
 final class SiteSnapshot
 {
-    private const KEY = 'masilia_sites_active';
+    private const string KEY = 'masilia_sites_active';
 
     /** @var list<Site>|null */
     private ?array $active = null;
@@ -35,7 +35,7 @@ final class SiteSnapshot
         try {
             $item = $this->cache->getItem(self::KEY);
             if ($item->isHit() && is_array($item->get())) {
-                return $this->active = array_map(static fn (array $row): Site => Site::fromArray($row), array_values($item->get()));
+                return $this->active = array_map(Site::fromArray(...), array_values($item->get()));
             }
             $active = array_values(array_filter($this->reader->all(), static fn (Site $site): bool => $site->status->isServed()));
             $this->cache->save($item->set(array_map(static fn (Site $site): array => $site->toArray(), $active)));

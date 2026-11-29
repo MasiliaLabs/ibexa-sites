@@ -17,6 +17,8 @@ use Masilia\IbexaSites\Persistence\Entity\SiteRecord;
 use Masilia\IbexaSites\Persistence\SiteReader;
 use Masilia\IbexaSites\Validation\SiteValidator;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use RuntimeException;
+use Throwable;
 
 /** The registry in the database: every write is validated, kept in one transaction, and announced. */
 readonly class DoctrineSiteRegistry implements SiteRegistry
@@ -100,11 +102,11 @@ readonly class DoctrineSiteRegistry implements SiteRegistry
         $this->entities->flush();
         try {
             $this->events->dispatch(new SiteChanged($before, $after));
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $record->apply($before);
             $this->entities->flush();
 
-            throw new \RuntimeException(sprintf('The site "%s" was not changed: %s', $after->identifier, $e->getMessage()), 0, $e);
+            throw new RuntimeException(sprintf('The site "%s" was not changed: %s', $after->identifier, $e->getMessage()), 0, $e);
         }
     }
 

@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Throwable;
 
 /**
  * What the scripts of the sites page ask for, as JSON: the sites with the choices to make one, a check of a site field by field,
@@ -29,7 +30,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/api/masilia/sites')]
 final class SitesApiController extends Controller
 {
-    public const ROUTE_PREFIX = 'masilia.ibexa_sites.api.';
+    public const string ROUTE_PREFIX = 'masilia.ibexa_sites.api.';
 
     public function __construct(
         private readonly SiteRegistry $registry,
@@ -45,7 +46,7 @@ final class SitesApiController extends Controller
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'view'));
     }
 
-    #[Route('/data', name: self::ROUTE_PREFIX . 'data', methods: ['GET'])]
+    #[Route('/data', name: self::ROUTE_PREFIX.'data', methods: ['GET'])]
     public function data(): JsonResponse
     {
         return new JsonResponse([
@@ -62,7 +63,7 @@ final class SitesApiController extends Controller
         ]);
     }
 
-    #[Route('/locations/{id}', name: self::ROUTE_PREFIX . 'location', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[Route('/locations/{id}', name: self::ROUTE_PREFIX.'location', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function location(int $id): JsonResponse
     {
         $location = $this->locations->describe($id);
@@ -71,7 +72,7 @@ final class SitesApiController extends Controller
     }
 
     /** The content that holds the layout of a site, by its remote id, told like a location. */
-    #[Route('/layouts/{remoteId}', name: self::ROUTE_PREFIX . 'layout', requirements: ['remoteId' => '[A-Za-z0-9_-]{1,100}'], methods: ['GET'])]
+    #[Route('/layouts/{remoteId}', name: self::ROUTE_PREFIX.'layout', requirements: ['remoteId' => '[A-Za-z0-9_-]{1,100}'], methods: ['GET'])]
     public function layout(string $remoteId): JsonResponse
     {
         $location = $this->locations->describeByRemoteId($remoteId);
@@ -80,7 +81,7 @@ final class SitesApiController extends Controller
     }
 
     /** What is wrong with a site as it is being written, field by field: nothing is saved. */
-    #[Route('/validate', name: self::ROUTE_PREFIX . 'validate', methods: ['POST'])]
+    #[Route('/validate', name: self::ROUTE_PREFIX.'validate', methods: ['POST'])]
     public function validate(Request $request): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -94,12 +95,12 @@ final class SitesApiController extends Controller
         if (!$isNew && $current === null) {
             return $this->error('not_found', sprintf('No site "%s".', $identifier), Response::HTTP_NOT_FOUND);
         }
-        $status = (bool) ($body['asActive'] ?? false) ? SiteStatus::Active : ($current !== null ? $current->status : SiteStatus::Draft);
+        $status = (bool) ($body['asActive'] ?? false) ? SiteStatus::Active : ($current->status ?? SiteStatus::Draft);
 
         return new JsonResponse(['problems' => $this->items($this->registry->check(SiteInput::site((array) ($body['site'] ?? []), $identifier, $status), $isNew))]);
     }
 
-    #[Route('', name: self::ROUTE_PREFIX . 'create', methods: ['POST'])]
+    #[Route('', name: self::ROUTE_PREFIX.'create', methods: ['POST'])]
     public function create(Request $request): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -117,7 +118,7 @@ final class SitesApiController extends Controller
         return new JsonResponse(['site' => $site->toArray()], Response::HTTP_CREATED);
     }
 
-    #[Route('/{identifier}', name: self::ROUTE_PREFIX . 'update', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['PUT'])]
+    #[Route('/{identifier}', name: self::ROUTE_PREFIX.'update', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['PUT'])]
     public function update(Request $request, string $identifier): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -140,7 +141,7 @@ final class SitesApiController extends Controller
         return new JsonResponse(['site' => $site->toArray()]);
     }
 
-    #[Route('/{identifier}/status', name: self::ROUTE_PREFIX . 'status', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['PUT'])]
+    #[Route('/{identifier}/status', name: self::ROUTE_PREFIX.'status', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['PUT'])]
     public function status(Request $request, string $identifier): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -159,7 +160,7 @@ final class SitesApiController extends Controller
         return new JsonResponse(['site' => $site->toArray()]);
     }
 
-    #[Route('/{identifier}', name: self::ROUTE_PREFIX . 'delete', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['DELETE'])]
+    #[Route('/{identifier}', name: self::ROUTE_PREFIX.'delete', requirements: ['identifier' => '[a-z][a-z0-9_]+'], methods: ['DELETE'])]
     public function delete(string $identifier): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -175,7 +176,7 @@ final class SitesApiController extends Controller
     }
 
     /** The siteaccess that answers when no host matches: a name, or null for the project's. */
-    #[Route('/settings/default', name: self::ROUTE_PREFIX . 'default', methods: ['PUT'])]
+    #[Route('/settings/default', name: self::ROUTE_PREFIX.'default', methods: ['PUT'])]
     public function defaultSiteaccess(Request $request): JsonResponse
     {
         $this->denyAccessUnlessGranted(new Attribute('masilia_site', 'manage'));
@@ -194,7 +195,7 @@ final class SitesApiController extends Controller
     {
         try {
             return $request->toArray();
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return null;
         }
     }

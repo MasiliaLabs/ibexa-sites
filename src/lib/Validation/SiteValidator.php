@@ -17,13 +17,13 @@ use Masilia\Contracts\IbexaSites\SiteInvalid;
  */
 readonly class SiteValidator
 {
-    private const IDENTIFIER = '/^[a-z][a-z0-9_]{1,29}$/';
-    private const SITEACCESS = '/^[a-z][a-z0-9_]{1,39}$/';
-    private const PREFIX = '/^[a-z0-9][a-z0-9-]{0,29}$/';
-    private const VAR_DIR = '/^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*$/';
-    private const REMOTE_ID = '/^[A-Za-z0-9_-]{1,100}$/';
-    private const COOKIE_DOMAIN = '/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/';
-    private const HOST = '/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/';
+    private const string IDENTIFIER = '/^[a-z][a-z0-9_]{1,29}$/';
+    private const string SITEACCESS = '/^[a-z][a-z0-9_]{1,39}$/';
+    private const string PREFIX = '/^[a-z0-9][a-z0-9-]{0,29}$/';
+    private const string VAR_DIR = '/^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*$/';
+    private const string REMOTE_ID = '/^[A-Za-z0-9_-]{1,100}$/';
+    private const string COOKIE_DOMAIN = '/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/';
+    private const string HOST = '/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/';
 
     public function __construct(private SiteFacts $facts)
     {
@@ -99,7 +99,7 @@ readonly class SiteValidator
         foreach ($others as $other) {
             foreach ($other->allSiteaccesses() as $s) {
                 $takenNames[] = $s->name;
-                $takenAddresses[] = $s->host . '/' . ($s->uriPrefix ?? '');
+                $takenAddresses[] = $s->host.'/'.($s->uriPrefix ?? '');
             }
             $takenNames[] = $other->identifier;
         }
@@ -115,18 +115,18 @@ readonly class SiteValidator
         }
         foreach ($entries as [$path, $s]) {
             $problems = [...$problems, ...$this->siteaccess($site, $s, $takenNames, $path)];
-            $address = $s->host . '/' . ($s->uriPrefix ?? '');
+            $address = $s->host.'/'.($s->uriPrefix ?? '');
             if (in_array($s->name, $seenNames, true)) {
-                $problems[] = new Problem($path . '.name', sprintf('The siteaccess "%s" is given twice.', $s->name));
+                $problems[] = new Problem($path.'.name', sprintf('The siteaccess "%s" is given twice.', $s->name));
             }
             if (in_array($address, $seenAddresses, true)) {
-                $problems[] = new Problem($path . '.host', sprintf('Two siteaccesses answer on the same address (%s).', $this->shown($s)));
+                $problems[] = new Problem($path.'.host', sprintf('Two siteaccesses answer on the same address (%s).', $this->shown($s)));
             } elseif (in_array($address, $takenAddresses, true)) {
-                $problems[] = new Problem($path . '.host', sprintf('The address %s is already used by another site.', $this->shown($s)));
+                $problems[] = new Problem($path.'.host', sprintf('The address %s is already used by another site.', $this->shown($s)));
             }
             if ($s->uriPrefix === null) {
                 if (in_array($s->host, $bareHosts, true)) {
-                    $problems[] = new Problem($path . '.uriPrefix', sprintf('Only one siteaccess can be at the root of the host "%s": give the others a prefix.', $s->host));
+                    $problems[] = new Problem($path.'.uriPrefix', sprintf('Only one siteaccess can be at the root of the host "%s": give the others a prefix.', $s->host));
                 }
                 $bareHosts[] = $s->host;
             }
@@ -159,7 +159,7 @@ readonly class SiteValidator
         if ($domain !== strtolower($domain) || preg_match(self::COOKIE_DOMAIN, $bare) !== 1) {
             return [new Problem('sessionCookieDomain', sprintf('"%s" is not a cookie domain (lower case, at least two labels, like ".example.org").', $domain))];
         }
-        $covers = static fn (string $host): bool => $host === $bare || str_ends_with($host, '.' . $bare);
+        $covers = static fn (string $host): bool => $host === $bare || str_ends_with($host, '.'.$bare);
         $problems = [];
         foreach ($site->hosts() as $host) {
             if (!$covers($host)) {
@@ -189,31 +189,31 @@ readonly class SiteValidator
     {
         $problems = [];
         if (preg_match(self::SITEACCESS, $s->name) !== 1) {
-            $problems[] = new Problem($path . '.name', sprintf('The siteaccess name "%s" is not valid: 2 to 40 characters, lower case letters, digits and "_", starting with a letter.', $s->name));
+            $problems[] = new Problem($path.'.name', sprintf('The siteaccess name "%s" is not valid: 2 to 40 characters, lower case letters, digits and "_", starting with a letter.', $s->name));
         }
         if ($s->name === $site->identifier || in_array($s->name, $takenNames, true)) {
-            $problems[] = new Problem($path . '.name', sprintf('The siteaccess name "%s" is already used by another site.', $s->name));
+            $problems[] = new Problem($path.'.name', sprintf('The siteaccess name "%s" is already used by another site.', $s->name));
         }
         if ($site->status->isServed() && in_array($s->name, $this->facts->reservedNames(), true)) {
-            $problems[] = new Problem($path . '.name', sprintf('The siteaccess "%s" still exists in the project\'s YAML: take it out first.', $s->name));
+            $problems[] = new Problem($path.'.name', sprintf('The siteaccess "%s" still exists in the project\'s YAML: take it out first.', $s->name));
         }
         if ($s->host !== strtolower($s->host) || preg_match(self::HOST, $s->host) !== 1) {
-            $problems[] = new Problem($path . '.host', sprintf('"%s" is not a host name (lower case, like "demo.example.org").', $s->host));
+            $problems[] = new Problem($path.'.host', sprintf('"%s" is not a host name (lower case, like "demo.example.org").', $s->host));
         } elseif ($site->status->isServed() && in_array($s->host, $this->facts->staticHosts(), true)) {
-            $problems[] = new Problem($path . '.host', sprintf('The host "%s" is still answered by the project\'s YAML: take it out first.', $s->host));
+            $problems[] = new Problem($path.'.host', sprintf('The host "%s" is still answered by the project\'s YAML: take it out first.', $s->host));
         }
         if ($s->uriPrefix !== null && preg_match(self::PREFIX, $s->uriPrefix) !== 1) {
-            $problems[] = new Problem($path . '.uriPrefix', sprintf('The prefix "%s" is not valid: lower case letters, digits and "-", without slash.', $s->uriPrefix));
+            $problems[] = new Problem($path.'.uriPrefix', sprintf('The prefix "%s" is not valid: lower case letters, digits and "-", without slash.', $s->uriPrefix));
         }
         if ($s->languages === []) {
-            $problems[] = new Problem($path . '.languages', sprintf('The siteaccess "%s" needs at least one language.', $s->name));
+            $problems[] = new Problem($path.'.languages', sprintf('The siteaccess "%s" needs at least one language.', $s->name));
         }
         if (count($s->languages) !== count(array_unique($s->languages))) {
-            $problems[] = new Problem($path . '.languages', sprintf('A language is given twice for the siteaccess "%s".', $s->name));
+            $problems[] = new Problem($path.'.languages', sprintf('A language is given twice for the siteaccess "%s".', $s->name));
         }
         foreach ($s->languages as $code) {
             if (!$this->facts->languageExists($code)) {
-                $problems[] = new Problem($path . '.languages', sprintf('The language "%s" does not exist in Ibexa: add it to the installation first.', $code));
+                $problems[] = new Problem($path.'.languages', sprintf('The language "%s" does not exist in Ibexa: add it to the installation first.', $code));
             }
         }
 
@@ -222,7 +222,7 @@ readonly class SiteValidator
 
     private function shown(SiteAccessDefinition $s): string
     {
-        return $s->host . ($s->uriPrefix === null ? '' : '/' . $s->uriPrefix);
+        return $s->host.($s->uriPrefix === null ? '' : '/'.$s->uriPrefix);
     }
 
     /**

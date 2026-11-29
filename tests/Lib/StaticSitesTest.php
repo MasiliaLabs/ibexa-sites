@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 final class StaticSitesTest extends TestCase
 {
-    private const MATCH = [
+    private const array MATCH = [
         'Compound\LogicalAnd' => [
             'shop_fr' => ['matchers' => ['Map\URI' => ['fr' => true], 'Map\Host' => ['shop.example.org' => true]], 'match' => 'shop_fr'],
             'ignored' => ['matchers' => ['Map\URI' => ['x' => true]], 'match' => 'ignored'],

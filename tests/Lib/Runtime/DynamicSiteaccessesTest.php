@@ -38,7 +38,7 @@ final class DynamicSiteaccessesTest extends TestCase
         $resolver = new RegistryConfigResolver($this->snapshot());
 
         self::assertSame(['fre-FR', 'eng-GB'], $resolver->getParameter('languages', null, 'demo_fr'), 'the languages of the siteaccess, with its fallback');
-        self::assertSame(['name' => 'IBX_SESSION_ID_' . md5('demo_group'), 'cookie_domain' => '.demo.example.org'], $resolver->getParameter('session', null, 'demo'));
+        self::assertSame(['name' => 'IBX_SESSION_ID_'.md5('demo_group'), 'cookie_domain' => '.demo.example.org'], $resolver->getParameter('session', null, 'demo'));
         self::assertSame('var/demo', $resolver->getParameter('var_dir', null, 'demo_fr'));
         self::assertSame('demo_layout_config', $resolver->getParameter('layout_remote_id', 'masilia_ibexa_blocks', 'demo'));
         self::assertFalse($resolver->hasParameter('layout_remote_id', null, 'demo'), 'the layout is answered in the namespace of masilia/ibexa-blocks only');
@@ -72,7 +72,7 @@ final class DynamicSiteaccessesTest extends TestCase
         self::assertSame('var/demo', $resolver->getParameter('var_dir', null, 'admin_demo'));
         self::assertSame('.demo.example.org', $resolver->getParameter('session', null, 'admin_demo')['cookie_domain']);
         foreach (['design', 'content.tree_root.location_id', 'translation_siteaccesses'] as $front) {
-            self::assertFalse($resolver->hasParameter($front, null, 'admin_demo'), $front . ' is the admin group\'s business');
+            self::assertFalse($resolver->hasParameter($front, null, 'admin_demo'), $front.' is the admin group\'s business');
         }
         self::assertFalse($resolver->hasParameter('layout_remote_id', 'masilia_ibexa_blocks', 'admin_demo'));
     }
