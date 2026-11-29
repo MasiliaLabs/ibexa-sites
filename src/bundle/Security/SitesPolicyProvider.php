@@ -9,6 +9,7 @@ use Ibexa\Bundle\Core\DependencyInjection\Security\PolicyProvider\YamlPolicyProv
 /** Who may see the sites and who may change them, as Ibexa policies of the module "masilia_site": given by role in the admin. */
 final class SitesPolicyProvider extends YamlPolicyProvider
 {
+    /** @return list<string> */
     protected function getFiles(): array
     {
         return [__DIR__ . '/../Resources/config/policies.yaml'];

@@ -103,16 +103,16 @@ final class RegistryMatcher implements VersatileMatcher, URILexer
             return '/';
         }
 
-        return str_starts_with((string) $uri, $this->prefix . '/') ? substr((string) $uri, strlen($this->prefix)) : $uri;
+        return str_starts_with($uri, $this->prefix . '/') ? substr($uri, strlen($this->prefix)) : $uri;
     }
 
     public function analyseLink($linkUri): string
     {
         if ($this->prefix === '') {
-            return (string) $linkUri;
+            return $linkUri;
         }
         $joining = $linkUri === '' || $linkUri === '/' ? '' : '/';
-        $linkUri = ltrim((string) $linkUri, '/');
+        $linkUri = ltrim($linkUri, '/');
         $query = '';
         if (($position = strpos($linkUri, '?')) !== false) {
             $query = substr($linkUri, $position);

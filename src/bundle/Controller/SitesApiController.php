@@ -202,7 +202,7 @@ final class SitesApiController extends Controller
     /**
      * @param list<Problem> $problems
      *
-     * @return list<array{path: string, message: string}>
+     * @return list<array{path: string, message: string, warning: bool}>
      */
     private function items(array $problems): array
     {
@@ -216,7 +216,7 @@ final class SitesApiController extends Controller
         return $this->error('invalid', implode(' ', $invalid->problems), Response::HTTP_BAD_REQUEST, $items);
     }
 
-    /** @param list<array{path: string, message: string}> $problems */
+    /** @param list<array{path: string, message: string, warning?: bool}> $problems */
     private function error(string $code, string $message, int $status, array $problems = []): JsonResponse
     {
         return new JsonResponse(['error' => ['code' => $code, 'message' => $message], 'problems' => $problems], $status);

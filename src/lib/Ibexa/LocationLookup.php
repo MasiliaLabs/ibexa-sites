@@ -28,7 +28,7 @@ readonly class LocationLookup
             return null;
         }
 
-        return $info->mainLocationId === null ? null : $this->describe((int) $info->mainLocationId);
+        return $info->mainLocationId === null ? null : $this->describe($info->mainLocationId);
     }
 
     /**
@@ -56,7 +56,7 @@ readonly class LocationLookup
             'name' => $info->name,
             'path' => $names,
             'pathString' => $location->pathString,
-            'contentId' => (int) $info->id,
+            'contentId' => $info->id,
             'remoteId' => $info->remoteId,
             'contentType' => $type,
         ];

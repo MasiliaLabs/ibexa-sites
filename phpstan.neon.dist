@@ -1,5 +1,12 @@
+includes:
+    - vendor/masilia/ibexa-dev-tools/config/phpstan.neon
+
 parameters:
-    level: 5
     paths:
         - src
-    reportUnmatchedIgnoredErrors: true
+    ignoreErrors:
+        # The dynamic siteaccess provider is the way Ibexa lets a package give siteaccesses at run time: it has to implement this
+        # interface, which Ibexa marks @internal. Nothing else of the package touches an internal class.
+        -
+            identifier: class.implementsInternalInterface
+            path: src/lib/Runtime/DynamicSiteAccessProvider.php

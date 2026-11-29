@@ -22,7 +22,7 @@ final class SiteGroups
             return [$adminGroup];
         }
 
-        return array_values(array_unique(array_filter(['front_group', $site->identifier, $site->base])));
+        return array_values(array_unique(array_filter(['front_group', $site->identifier, $site->base], static fn (?string $group): bool => $group !== null && $group !== '')));
     }
 
     /**
