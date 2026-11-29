@@ -45,7 +45,7 @@ final class SetSiteStatusCommand extends Command
 
             return Command::INVALID;
         }
-        $identifiers = array_values(array_map('strval', (array) $input->getArgument('identifiers')));
+        $identifiers = array_values(array_map(strval(...), (array) $input->getArgument('identifiers')));
         if ((bool) $input->getOption('all')) {
             $identifiers = array_values(array_map(
                 static fn ($site): string => $site->identifier,

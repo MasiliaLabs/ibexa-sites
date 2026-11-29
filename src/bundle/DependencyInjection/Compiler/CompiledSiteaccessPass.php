@@ -21,12 +21,12 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 final class CompiledSiteaccessPass implements CompilerPassInterface
 {
-    private const GROUPS = '%ibexa.site_access.groups%';
-    private const GROUPS_BY_SITEACCESS = '%ibexa.site_access.groups_by_site_access%';
-    private const DEFAULT = '%ibexa.site_access.default%';
+    private const string GROUPS = '%ibexa.site_access.groups%';
+    private const string GROUPS_BY_SITEACCESS = '%ibexa.site_access.groups_by_site_access%';
+    private const string DEFAULT = '%ibexa.site_access.default%';
 
     /** @var array<string, string> The parameter that is replaced => the service that holds the completed value */
-    private const SERVICES = [
+    private const array SERVICES = [
         self::GROUPS => 'masilia_ibexa_sites.groups',
         self::GROUPS_BY_SITEACCESS => 'masilia_ibexa_sites.groups_by_siteaccess',
         self::DEFAULT => 'masilia_ibexa_sites.default_siteaccess',

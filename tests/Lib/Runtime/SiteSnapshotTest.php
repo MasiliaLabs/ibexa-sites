@@ -7,6 +7,7 @@ namespace Masilia\IbexaSites\Tests\Lib\Runtime;
 use Masilia\IbexaSites\Persistence\SiteReader;
 use Masilia\IbexaSites\Runtime\SiteSnapshot;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 final class SiteSnapshotTest extends TestCase
@@ -43,7 +44,7 @@ final class SiteSnapshotTest extends TestCase
     public function testNothingBreaksWhenTheDatabaseCannotBeRead(): void
     {
         $reader = $this->createMock(SiteReader::class);
-        $reader->method('all')->willThrowException(new \RuntimeException('no table masilia_site'));
+        $reader->method('all')->willThrowException(new RuntimeException('no table masilia_site'));
 
         $snapshot = new SiteSnapshot($reader, new ArrayAdapter());
 

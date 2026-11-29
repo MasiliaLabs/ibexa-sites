@@ -5,6 +5,9 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 ## [Unreleased]
 
 ### Changed
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+
+### Changed
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline. The one remark that stays is explained in `phpstan.neon.dist`: the dynamic siteaccess provider implements an interface that Ibexa marks `@internal`. Unneeded casts are gone, the types of three lists are right (`warning` in the API errors, `list<string>`). No behaviour changes.
 
 ## [0.3.0] - 2026-11-26

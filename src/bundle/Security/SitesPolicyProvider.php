@@ -12,6 +12,6 @@ final class SitesPolicyProvider extends YamlPolicyProvider
     /** @return list<string> */
     protected function getFiles(): array
     {
-        return [__DIR__ . '/../Resources/config/policies.yaml'];
+        return [__DIR__.'/../Resources/config/policies.yaml'];
     }
 }

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaSites\Ibexa;
 
-use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\ContentService;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\LanguageService;
 use Ibexa\Contracts\Core\Repository\LocationService;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
@@ -18,25 +18,25 @@ use Throwable;
 readonly class IbexaSiteFacts implements SiteFacts
 {
     /**
-     * @param array<string, mixed>        $designs        ibexa.design.list
-     * @param array<string, list<string>> $groups         ibexa.site_access.groups
-     * @param list<string>                $siteaccesses   ibexa.site_access.list
-     * @param array<string, mixed>        $matchConfig    ibexa.site_access.match_config
+     * @param array<string, mixed>        $designs      ibexa.design.list
+     * @param array<string, list<string>> $groups       ibexa.site_access.groups
+     * @param list<string>                $siteaccesses ibexa.site_access.list
+     * @param array<string, mixed>        $matchConfig  ibexa.site_access.match_config
      */
     public function __construct(
         private LocationService $locations,
         private ContentService $contents,
         private LanguageService $languages,
         private ConfigResolverInterface $config,
-        #[Autowire('%ibexa.design.list%')]
+        #[Autowire(param: 'ibexa.design.list')]
         private array $designs,
-        #[Autowire('%ibexa.site_access.groups%')]
+        #[Autowire(param: 'ibexa.site_access.groups')]
         private array $groups,
-        #[Autowire('%ibexa.site_access.list%')]
+        #[Autowire(param: 'ibexa.site_access.list')]
         private array $siteaccesses,
-        #[Autowire('%ibexa.site_access.match_config%')]
+        #[Autowire(param: 'ibexa.site_access.match_config')]
         private array $matchConfig,
-        #[Autowire('%admin_group_name%')]
+        #[Autowire(param: 'admin_group_name')]
         private string $adminGroup,
         private ParameterBagInterface $parameters,
     ) {
@@ -90,7 +90,7 @@ readonly class IbexaSiteFacts implements SiteFacts
 
     public function designs(): array
     {
-        $names = array_map('strval', array_keys($this->designs));
+        $names = array_map(strval(...), array_keys($this->designs));
         sort($names);
 
         return array_values(array_diff($names, ['admin']));
@@ -98,7 +98,7 @@ readonly class IbexaSiteFacts implements SiteFacts
 
     public function baseGroups(): array
     {
-        $names = array_values(array_filter(array_map('strval', array_keys($this->groups)), fn (string $group): bool => $group !== $this->adminGroup));
+        $names = array_values(array_filter(array_map(strval(...), array_keys($this->groups)), fn (string $group): bool => $group !== $this->adminGroup));
         sort($names);
 
         return $names;
@@ -106,7 +106,7 @@ readonly class IbexaSiteFacts implements SiteFacts
 
     public function adminSiteaccesses(): array
     {
-        return array_map('strval', $this->groups[$this->adminGroup] ?? []);
+        return array_map(strval(...), $this->groups[$this->adminGroup] ?? []);
     }
 
     public function groupHasSession(string $group): bool
@@ -116,7 +116,7 @@ readonly class IbexaSiteFacts implements SiteFacts
 
     public function staticFrontSiteaccesses(): array
     {
-        return array_values(array_diff(array_map('strval', $this->siteaccesses), $this->adminSiteaccesses()));
+        return array_values(array_diff(array_map(strval(...), $this->siteaccesses), $this->adminSiteaccesses()));
     }
 
     /** A group the project declares empty is only kept for its settings (a site taken over from the YAML): its name is free for that site. */
@@ -124,7 +124,7 @@ readonly class IbexaSiteFacts implements SiteFacts
     {
         $groups = array_keys(array_filter($this->groups, static fn (array $members): bool => $members !== []));
 
-        return array_values(array_unique([...array_map('strval', $this->siteaccesses), ...array_map('strval', $groups), ...$this->adminSiteaccesses()]));
+        return array_values(array_unique([...array_map(strval(...), $this->siteaccesses), ...array_map(strval(...), $groups), ...$this->adminSiteaccesses()]));
     }
 
     public function staticHosts(): array

@@ -42,13 +42,13 @@ interface SiteRegistry
     public function update(Site $site): Site;
 
     /**
-     * @throws SiteInvalid When the site cannot be served as it is
+     * @throws SiteInvalid  When the site cannot be served as it is
      * @throws SiteNotFound
      */
     public function setStatus(string $identifier, SiteStatus $status): Site;
 
     /**
-     * @throws SiteInvalid When the site holds the default siteaccess of the platform
+     * @throws SiteInvalid  When the site holds the default siteaccess of the platform
      * @throws SiteNotFound
      */
     public function delete(string $identifier): void;

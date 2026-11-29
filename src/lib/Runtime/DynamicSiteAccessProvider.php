@@ -16,7 +16,7 @@ use Traversable;
  */
 final readonly class DynamicSiteAccessProvider implements SiteAccessProviderInterface
 {
-    public function __construct(private SiteSnapshot $sites, #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%admin_group_name%')] private string $adminGroup)
+    public function __construct(private SiteSnapshot $sites, #[\Symfony\Component\DependencyInjection\Attribute\Autowire(param: 'admin_group_name')] private string $adminGroup)
     {
     }
 

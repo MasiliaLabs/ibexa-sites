@@ -13,7 +13,7 @@ use Symfony\Component\DependencyInjection\Reference;
 
 final class CompiledSiteaccessPassTest extends TestCase
 {
-    private const GROUPS_BY_SITEACCESS = ['technical' => ['technical_group']];
+    private const array GROUPS_BY_SITEACCESS = ['technical' => ['technical_group']];
 
     private function container(): ContainerBuilder
     {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaSites\Persistence\Entity;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Masilia\Contracts\IbexaSites\Site;
@@ -62,7 +63,7 @@ class SiteRecord
     private ?string $address = null;
 
     #[ORM\Column(name: 'updated_at', type: Types::DATETIME_IMMUTABLE)]
-    private \DateTimeImmutable $updatedAt;
+    private DateTimeImmutable $updatedAt;
 
     public function __construct(Site $site)
     {
@@ -85,10 +86,10 @@ class SiteRecord
         $this->layoutRemoteId = $site->layoutRemoteId;
         $this->email = $site->email;
         $this->address = $site->address;
-        $this->updatedAt = new \DateTimeImmutable();
+        $this->updatedAt = new DateTimeImmutable();
     }
 
-    public function updatedAt(): \DateTimeImmutable
+    public function updatedAt(): DateTimeImmutable
     {
         return $this->updatedAt;
     }
@@ -101,13 +102,13 @@ class SiteRecord
             SiteStatus::from($this->status),
             $this->rootLocationId,
             $this->design,
-            array_map(static fn (array $row): SiteAccessDefinition => SiteAccessDefinition::fromArray($row), $this->siteaccesses),
+            array_map(SiteAccessDefinition::fromArray(...), $this->siteaccesses),
             $this->base,
             $this->sessionCookieDomain,
             $this->adminSiteaccess,
             $this->varDir,
             $this->layoutRemoteId,
-            array_map(static fn (array $row): SiteAccessDefinition => SiteAccessDefinition::fromArray($row), $this->adminSiteaccesses),
+            array_map(SiteAccessDefinition::fromArray(...), $this->adminSiteaccesses),
             $this->email,
             $this->address,
         );
