@@ -9,7 +9,11 @@ use Masilia\IbexaSites\Access\AnonymousLoginAccess;
 use Masilia\IbexaSites\Runtime\SiteSnapshot;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
-/** What follows a change of the registry: the run time forgets the old sites, and visitors may enter (or no longer) the siteaccesses. */
+/**
+ * What follows a change of the registry: the run time forgets the old sites, and visitors may enter (or no longer) the siteaccesses.
+ *
+ * @internal
+ */
 final readonly class SiteChangedListener
 {
     public function __construct(private SiteSnapshot $sites, private AnonymousLoginAccess $anonymous)

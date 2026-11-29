@@ -8,7 +8,11 @@ use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Exceptions\UnauthorizedException;
 use Ibexa\Contracts\Core\Repository\Repository;
 
-/** What a person needs to recognise a location: the name of its content, its type, and the names of the ones above it. */
+/**
+ * What a person needs to recognise a location: the name of its content, its type, and the names of the ones above it.
+ *
+ * @internal
+ */
 readonly class LocationLookup
 {
     public function __construct(private Repository $repository)

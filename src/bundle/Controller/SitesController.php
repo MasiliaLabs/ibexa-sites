@@ -12,6 +12,8 @@ use Symfony\Component\Routing\Attribute\Route;
 /**
  * The sites page of the admin: a shell that loads a React application, which reads and writes through the JSON API
  * (see SitesApiController). Seen with masilia_site/view; what it changes needs masilia_site/manage.
+ *
+ * @internal
  */
 final class SitesController extends Controller
 {

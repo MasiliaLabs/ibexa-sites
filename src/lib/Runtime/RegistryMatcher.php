@@ -14,6 +14,8 @@ use LogicException;
  * the links between siteaccesses. The siteaccess without a prefix is at the root of its host, the others under their prefix (/fr).
  *
  * A match is kept in the instance the request goes on with (Ibexa builds one per use), a reverse match in a clone.
+ *
+ * @internal
  */
 final class RegistryMatcher implements VersatileMatcher, URILexer
 {

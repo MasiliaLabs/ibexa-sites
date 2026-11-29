@@ -19,6 +19,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * Serves sites of the registry (or stops serving them) from the command line: what a deployment does once the YAML has let go of
  * the sites that were taken over, with the same rules as the admin (a site is checked again, the Anonymous role is updated).
+ *
+ * @internal
  */
 #[AsCommand(name: 'masilia:sites:set-status', description: 'Activate or disable sites of the registry')]
 final class SetSiteStatusCommand extends Command

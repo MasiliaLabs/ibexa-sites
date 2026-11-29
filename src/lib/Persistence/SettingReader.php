@@ -7,7 +7,11 @@ namespace Masilia\IbexaSites\Persistence;
 use Doctrine\ORM\EntityManagerInterface;
 use Masilia\IbexaSites\Persistence\Entity\SettingRecord;
 
-/** Reads a platform setting from the database, and nothing else. */
+/**
+ * Reads a platform setting from the database, and nothing else.
+ *
+ * @internal
+ */
 readonly class SettingReader
 {
     public function __construct(private EntityManagerInterface $entities)

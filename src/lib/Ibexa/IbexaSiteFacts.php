@@ -14,7 +14,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Throwable;
 
-/** The facts of the validation, read from Ibexa and from the configuration the project compiled. */
+/**
+ * The facts of the validation, read from Ibexa and from the configuration the project compiled.
+ *
+ * @internal
+ */
 readonly class IbexaSiteFacts implements SiteFacts
 {
     /**

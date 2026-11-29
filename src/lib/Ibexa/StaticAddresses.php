@@ -7,6 +7,8 @@ namespace Masilia\IbexaSites\Ibexa;
 /**
  * Where each siteaccess of the project answers, read from its siteaccess.match configuration: the host (Map\Host) and, when a
  * compound rule adds one, the prefix of the path (Map\URI). A siteaccess without a prefix is at the root of its host.
+ *
+ * @internal
  */
 final class StaticAddresses
 {

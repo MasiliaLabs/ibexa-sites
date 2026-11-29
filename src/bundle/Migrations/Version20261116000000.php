@@ -7,7 +7,11 @@ namespace Masilia\Bundle\IbexaSites\Migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/** The contact email and the postal address of a site (what its pages and emails show). */
+/**
+ * The contact email and the postal address of a site (what its pages and emails show).
+ *
+ * @internal
+ */
 final class Version20261116000000 extends AbstractMigration
 {
     public function getDescription(): string

@@ -7,6 +7,8 @@ namespace Masilia\IbexaSites\Ibexa;
 /**
  * The hosts the project's own siteaccess matching answers on: the keys of its Map\Host matchers, however deep they sit (in a
  * Compound\LogicalAnd, with a URI matcher beside them).
+ *
+ * @internal
  */
 final class StaticHosts
 {

@@ -14,6 +14,8 @@ use Throwable;
  * The sites that are served, as the run time reads them: once per request from a cache, the database only when the cache is
  * empty or after a write. It never fails: before the table exists (a migration, a cache warm-up) or when the database is not
  * reachable there are simply no sites, and the project's own siteaccesses answer as always.
+ *
+ * @internal
  */
 final class SiteSnapshot
 {

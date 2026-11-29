@@ -18,6 +18,8 @@ use Symfony\Component\DependencyInjection\Reference;
  * "%ibexa.site_access.groups_by_site_access%": an admin siteaccess of the registry is refused with "route not allowed in the current
  * SiteAccess" without them added) and the default siteaccess ("%ibexa.site_access.default%": the router, the request listener and the
  * console). Wherever a service takes one of them, it gets the value with the registry taken into account.
+ *
+ * @internal
  */
 final class CompiledSiteaccessPass implements CompilerPassInterface
 {

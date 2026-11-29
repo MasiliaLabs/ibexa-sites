@@ -15,6 +15,8 @@ use Symfony\Component\DependencyInjection\Reference;
 /**
  * Ibexa gives its translation helper the siteaccess of each language as a table compiled from the YAML: the siteaccesses of the
  * registry are not in it, so the language switcher and the alternate links would not find them. The helper gets the table with them.
+ *
+ * @internal
  */
 final class TranslationHelperPass implements CompilerPassInterface
 {

@@ -7,7 +7,11 @@ namespace Masilia\Bundle\IbexaSites\Migrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/** The registry of the sites created at run time (masilia_site). */
+/**
+ * The registry of the sites created at run time (masilia_site).
+ *
+ * @internal
+ */
 final class Version20261115000000 extends AbstractMigration
 {
     public function getDescription(): string

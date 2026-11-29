@@ -7,7 +7,11 @@ namespace Masilia\IbexaSites\Ibexa;
 use Masilia\Contracts\IbexaSites\SiteOptions;
 use Masilia\IbexaSites\Validation\SiteFacts;
 
-/** The options of a site, read from the same facts the validation uses: what is offered is what is accepted. */
+/**
+ * The options of a site, read from the same facts the validation uses: what is offered is what is accepted.
+ *
+ * @internal
+ */
 readonly class FactsSiteOptions implements SiteOptions
 {
     public function __construct(private SiteFacts $facts)

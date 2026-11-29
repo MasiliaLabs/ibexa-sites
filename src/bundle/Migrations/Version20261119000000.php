@@ -11,6 +11,8 @@ use Doctrine\Migrations\AbstractMigration;
  * The identifier-like columns were created with the ascii character set, which the mapping of the entities does not
  * declare: Doctrine wanted to convert them (doctrine:schema:update --dump-sql). They take the character set of the table
  * (utf8mb4) now; what they hold is ascii text, so nothing changes in the data.
+ *
+ * @internal
  */
 final class Version20261119000000 extends AbstractMigration
 {

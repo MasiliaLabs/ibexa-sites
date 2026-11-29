@@ -11,7 +11,11 @@ use Masilia\Contracts\IbexaSites\Site;
 use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
 use Masilia\Contracts\IbexaSites\SiteStatus;
 
-/** A row of the registry (table masilia_site): the storage of a Site, its siteaccesses kept with it. */
+/**
+ * A row of the registry (table masilia_site): the storage of a Site, its siteaccesses kept with it.
+ *
+ * @internal
+ */
 #[ORM\Entity]
 #[ORM\Table(name: 'masilia_site')]
 class SiteRecord
