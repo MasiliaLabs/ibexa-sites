@@ -54,7 +54,7 @@
         "symfony/security-csrf": "^7.4"
     },
     "require-dev": {
-        "masilia/ibexa-dev-tools": "^0.1",
+        "masilia/ibexa-dev-tools": "^0.2",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
         "symfony/cache": "^7.4"
