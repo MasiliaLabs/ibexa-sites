@@ -4,20 +4,16 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-30
+
 ### Fixed
 - The resolver of the registry follows a change of scope (`VersatileScopeInterface`: Ibexa's own resolvers do, and `ConfigScopeListener` calls it when a preview of another site or a worker moves the configuration to another siteaccess). It used to keep answering for the siteaccess of the request, so the name, email, url, address, design, root and languages of the site came from the admin the person was in. A scope asked for by name was always right.
 
 ### Changed
 - The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
 - The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
-
-### Changed
 - PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
-
-### Changed
 - The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
-
-### Changed
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline. The one remark that stays is explained in `phpstan.neon.dist`: the dynamic siteaccess provider implements an interface that Ibexa marks `@internal`. Unneeded casts are gone, the types of three lists are right (`warning` in the API errors, `list<string>`). No behaviour changes.
 
 ## [0.3.0] - 2026-11-26
@@ -113,7 +109,8 @@ First release.
 - Commands `masilia:sites:import-static` and `masilia:sites:set-status`.
 - The contracts in `Masilia\Contracts\IbexaSites`.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.10...0.3.0
 [0.2.10]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.9...0.2.10
 [0.2.9]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.8...0.2.9
