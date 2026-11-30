@@ -33,9 +33,11 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
                 ],
             ],
         ]);
-        // The matcher of the registry, next to the ones the project writes: Ibexa builds it by class name for each use.
+        // The matcher of the registry, next to the ones the project writes: Ibexa builds it by class name for each use. The name starts with a
+        // backslash: that is how Ibexa tells a full class name from one of its own matchers (`::class` alone has none, and every request
+        // would fail to find the class). Do not turn it into a bare `::class`.
         $container->prependExtensionConfig('ibexa', [
-            'siteaccess' => ['match' => [\Masilia\IbexaSites\Runtime\RegistryMatcher::class => null]],
+            'siteaccess' => ['match' => ['\\'.\Masilia\IbexaSites\Runtime\RegistryMatcher::class => null]],
         ]);
         // The texts of the sites page (React) come from the translation domain of this bundle, published to the scripts of the admin.
         $container->prependExtensionConfig('bazinga_js_translation', ['active_domains' => ['masilia_ibexa_sites']]);
