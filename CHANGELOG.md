@@ -4,6 +4,11 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-11-30
+
+### Fixed
+- **0.3.1 breaks every request** ("Attempted to load class RegistryMatcher from namespace Ibexa\Core\MVC\Symfony\SiteAccess\Matcher\..."): an automatic code rewrite turned the name of the siteaccess matcher into a bare `::class`, which lost the leading backslash that tells Ibexa it is a full class name. The name is whole again, and a test keeps it. **Skip 0.3.1; use 0.3.2.**
+
 ## [0.3.1] - 2026-11-30
 
 ### Fixed
@@ -109,7 +114,8 @@ First release.
 - Commands `masilia:sites:import-static` and `masilia:sites:set-status`.
 - The contracts in `Masilia\Contracts\IbexaSites`.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.2...HEAD
+[0.3.2]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...0.3.2
 [0.3.1]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.10...0.3.0
 [0.2.10]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.9...0.2.10
