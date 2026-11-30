@@ -40,7 +40,11 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
 
     public function getDefaultScope(): string
     {
-        return $this->defaultScope ?? $this->siteAccess?->name ?? '';
+        if ($this->defaultScope !== null) {
+            return $this->defaultScope;
+        }
+
+        return $this->siteAccess instanceof SiteAccess ? $this->siteAccess->name : '';
     }
 
     /** What `ConfigScopeListener` calls when Ibexa changes the scope of the configuration (and again to restore it). */
