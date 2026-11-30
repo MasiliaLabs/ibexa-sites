@@ -109,4 +109,31 @@ final class DynamicSiteaccessesTest extends TestCase
         $this->expectException(ParameterNotFoundException::class);
         $resolver->getParameter('design', null, 'acme');
     }
+
+    public function testTheResolverFollowsAChangeOfScopeAndGoesBackToTheSiteaccessOfTheRequest(): void
+    {
+        $resolver = new RegistryConfigResolver($this->snapshot());
+        $resolver->setSiteAccess(new SiteAccess('demo'));
+
+        self::assertSame('Demo', $resolver->getParameter('site_name', 'masilia_ibexa_sites'), 'the siteaccess of the request');
+        self::assertSame('demo', $resolver->getDefaultScope());
+
+        // A preview of another site, a worker: Ibexa says where it moved to.
+        $resolver->setDefaultScope('blog');
+        self::assertSame('blog', $resolver->getDefaultScope());
+        self::assertSame('Blog', $resolver->getParameter('site_name', 'masilia_ibexa_sites'), 'the site of the new scope, not the one of the request');
+        self::assertSame('Demo', $resolver->getParameter('site_name', 'masilia_ibexa_sites', 'demo'), 'a scope asked for by name still wins');
+
+        $resolver->setDefaultScope('demo');
+        self::assertSame('Demo', $resolver->getParameter('site_name', 'masilia_ibexa_sites'), 'restored');
+    }
+
+    public function testAResolverThatWasNeverToldWhereItIsHasNoScope(): void
+    {
+        $resolver = new RegistryConfigResolver($this->snapshot());
+
+        self::assertSame('', $resolver->getDefaultScope());
+        $this->expectException(ParameterNotFoundException::class);
+        $resolver->getParameter('site_name', 'masilia_ibexa_sites');
+    }
 }
