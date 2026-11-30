@@ -6,6 +6,7 @@ namespace Masilia\IbexaSites\Runtime;
 
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Ibexa\Core\MVC\Exception\ParameterNotFoundException;
+use Ibexa\Core\MVC\Symfony\Configuration\VersatileScopeInterface;
 use Ibexa\Core\MVC\Symfony\SiteAccess;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessAware;
 use Masilia\Contracts\IbexaSites\Site;
@@ -19,9 +20,12 @@ use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
  *
  * @internal
  */
-final class RegistryConfigResolver implements ConfigResolverInterface, SiteAccessAware
+final class RegistryConfigResolver implements ConfigResolverInterface, SiteAccessAware, VersatileScopeInterface
 {
     private ?SiteAccess $siteAccess = null;
+
+    /** The scope Ibexa moved to for a while (a preview of another site, a worker): it comes before the siteaccess of the request. */
+    private ?string $defaultScope = null;
     private string $defaultNamespace = 'ibexa.site_access.config';
 
     public function __construct(private readonly SiteSnapshot $sites)
@@ -31,11 +35,27 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
     public function setSiteAccess(?SiteAccess $siteAccess = null): void
     {
         $this->siteAccess = $siteAccess;
+        $this->defaultScope = null;
+    }
+
+    public function getDefaultScope(): string
+    {
+        if ($this->defaultScope !== null) {
+            return $this->defaultScope;
+        }
+
+        return $this->siteAccess instanceof SiteAccess ? $this->siteAccess->name : '';
+    }
+
+    /** What `ConfigScopeListener` calls when Ibexa changes the scope of the configuration (and again to restore it). */
+    public function setDefaultScope(string $scope): void
+    {
+        $this->defaultScope = $scope;
     }
 
     public function getParameter(string $paramName, ?string $namespace = null, ?string $scope = null)
     {
-        $scope ??= $this->siteAccess?->name;
+        $scope ??= $this->defaultScope ?? $this->siteAccess?->name;
         $value = null;
         if ($scope !== null) {
             $found = $this->sites->bySiteaccess($scope);

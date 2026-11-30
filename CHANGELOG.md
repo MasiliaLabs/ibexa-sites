@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+### Fixed
+- The resolver of the registry follows a change of scope (`VersatileScopeInterface`: Ibexa's own resolvers do, and `ConfigScopeListener` calls it when a preview of another site or a worker moves the configuration to another siteaccess). It used to keep answering for the siteaccess of the request, so the name, email, url, address, design, root and languages of the site came from the admin the person was in. A scope asked for by name was always right.
+
 ### Changed
 - The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
 - The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
