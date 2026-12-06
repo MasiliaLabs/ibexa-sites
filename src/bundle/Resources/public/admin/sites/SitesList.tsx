@@ -1,17 +1,21 @@
 import React, { useMemo, useState } from 'react';
 
-import { ConfirmDialog } from '@masilia-admin-kit/ConfirmDialog';
-import { FilterCard, FilterSelect } from '@masilia-admin-kit/FilterCard';
-import { ExternalLink } from '@masilia-admin-kit/ExternalLink';
-import { IconButton } from '@masilia-admin-kit/IconButton';
+import {
+    ConfirmDialog,
+    DataTable,
+    ExternalLink,
+    FilterCard,
+    FilterSelect,
+    FormError,
+    IconButton,
+    Muted,
+    SearchInput,
+    StatusTag,
+    TableHeader,
+} from '@masilia-admin-kit';
 import { Button } from '@masilia-admin-kit/ids';
-import { notify } from '@masilia-admin-kit/notify';
-import { SearchInput } from '@masilia-admin-kit/SearchInput';
-import { DataTable, TableHeader } from '@masilia-admin-kit/Table';
-import type { Column } from '@masilia-admin-kit/Table';
-import { StatusTag } from '@masilia-admin-kit/StatusTag';
-import { FormError } from '@masilia-admin-kit/FormError';
-import { Muted } from '@masilia-admin-kit/Layout';
+import { notify } from '@masilia-admin-kit/lib';
+import type { Column } from '@masilia-admin-kit';
 import { addressOf } from './addresses';
 import type { Api } from './api';
 import { t } from './messages';
