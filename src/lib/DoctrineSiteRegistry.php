@@ -10,6 +10,7 @@ use Masilia\Contracts\IbexaSites\Problem;
 use Masilia\Contracts\IbexaSites\Site;
 use Masilia\Contracts\IbexaSites\SiteInvalid;
 use Masilia\Contracts\IbexaSites\SiteNotFound;
+use Masilia\Contracts\IbexaSites\SiteReader as SiteReaderContract;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
 use Masilia\Contracts\IbexaSites\SiteSettings;
 use Masilia\Contracts\IbexaSites\SiteStatus;
@@ -25,7 +26,7 @@ use Throwable;
  *
  * @internal
  */
-readonly class DoctrineSiteRegistry implements SiteRegistry
+readonly class DoctrineSiteRegistry implements SiteRegistry, SiteReaderContract
 {
     public function __construct(
         private EntityManagerInterface $entities,
@@ -44,6 +45,17 @@ readonly class DoctrineSiteRegistry implements SiteRegistry
     public function find(string $identifier): ?Site
     {
         return $this->record($identifier)?->toSite();
+    }
+
+    public function forSiteaccess(string $siteaccess): ?Site
+    {
+        foreach ($this->list() as $site) {
+            if ($site->siteaccess($siteaccess) !== null) {
+                return $site;
+            }
+        }
+
+        return null;
     }
 
     public function check(Site $site, bool $isNew): array

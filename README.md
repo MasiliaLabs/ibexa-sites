@@ -130,6 +130,22 @@ php bin/console masilia:sites:set-status disabled --all
 
 In code, read and write sites through `Masilia\Contracts\IbexaSites\SiteRegistry`; listen to `SiteChanged` to react to a change.
 
+### For a package that depends on the sites
+
+Depend on the contracts (`Masilia\Contracts\IbexaSites`), not on the classes behind them. Each one is a public service you can type-hint:
+
+| Contract | What it is for |
+| --- | --- |
+| `SiteReader` | Read: `list()`, `find($identifier)`, `forSiteaccess($siteaccess)` (the site that holds a siteaccess, front or admin; null for one of your YAML). Three methods to double in a test. |
+| `SiteRegistry` | Read and write: also `check()`, `create()`, `update()`, `setStatus()`, `delete()`. |
+| `CurrentSite` | The site of the request or command that is running: `site()` and `siteaccess()`. |
+| `SiteScope` | `run($site, $callback)`: runs code with the settings of that site (design, languages, roots), then puts the caller's back, even when the callback throws. For a worker or a command that works for several sites. |
+| `Site`, `SiteAccessDefinition` | The values. `SiteAccessDefinition::url()` is the address of a siteaccess (`https://host/prefix`) and `language()` its own language. |
+
+In your tests, `Masilia\Contracts\IbexaSites\Testing\InMemorySiteRegistry` is a registry that holds the sites you give it (it is a `SiteRegistry` and a `SiteReader`; it checks only that an identifier is unique).
+
+**What else is promised**, beyond the PHP contracts: the settings the registry answers for a siteaccess of a site (`masilia_ibexa_sites.site_name`, `site_url`, `site_email`, `site_address`; `masilia_ibexa_blocks.layout_remote_id`; `masilia_editorial_toolbox.admin_siteaccess`; and Ibexa's own `design`, `languages`, `content.tree_root.location_id`, `translation_siteaccesses`, `var_dir`, `session`), the policies `masilia_site/view` and `masilia_site/manage`, and the JSON of a site, which is `Site::toArray()` (`GET /api/masilia/sites/data`). The other routes of `/api/masilia/sites` serve the admin page.
+
 ## Tests
 
 ```bash

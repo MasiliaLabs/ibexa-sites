@@ -32,6 +32,21 @@ services:
         alias: Masilia\IbexaSites\DoctrineSiteRegistry
         public: true
 
+    # What a package that only reads sites depends on (the registry is a reader too), and the two services of the runtime.
+    Masilia\Contracts\IbexaSites\SiteReader:
+        alias: Masilia\IbexaSites\DoctrineSiteRegistry
+        public: true
+    Masilia\IbexaSites\Runtime\CurrentSite: ~
+    Masilia\Contracts\IbexaSites\CurrentSite:
+        alias: Masilia\IbexaSites\Runtime\CurrentSite
+        public: true
+    Masilia\IbexaSites\Runtime\SiteScope:
+        arguments:
+            $events: '@event_dispatcher'
+    Masilia\Contracts\IbexaSites\SiteScope:
+        alias: Masilia\IbexaSites\Runtime\SiteScope
+        public: true
+
     Masilia\IbexaSites\Persistence\SiteReader: ~
     Masilia\IbexaSites\Persistence\SettingReader: ~
 

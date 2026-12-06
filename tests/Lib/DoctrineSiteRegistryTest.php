@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\Tools\SchemaTool;
 use Masilia\Contracts\IbexaSites\Event\SiteChanged;
+use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
 use Masilia\Contracts\IbexaSites\SiteInvalid;
 use Masilia\Contracts\IbexaSites\SiteNotFound;
 use Masilia\Contracts\IbexaSites\SiteSettings;
@@ -87,6 +88,15 @@ final class DoctrineSiteRegistryTest extends TestCase
         }
 
         self::assertEquals($site, $this->registry->find('demo_group'), 'the stored site is the one it was');
+    }
+
+    public function testTheSiteOfASiteaccessIsFoundWhateverItsStatusAndKind(): void
+    {
+        $this->registry->create(SiteBuilder::site(['adminSiteaccess' => 'admin', 'adminSiteaccesses' => [new SiteAccessDefinition('demo_admin', ['eng-GB'], 'admin.demo.example.org')]]));
+
+        self::assertSame('demo_group', $this->registry->forSiteaccess('demo_fr')?->identifier, 'a front siteaccess');
+        self::assertSame('demo_group', $this->registry->forSiteaccess('demo_admin')?->identifier, 'an admin one');
+        self::assertNull($this->registry->forSiteaccess('technical'), 'a siteaccess of the YAML of the project belongs to no site');
     }
 
     public function testASiteIsReadBackAsItWasWritten(): void
@@ -176,7 +186,7 @@ final class DoctrineSiteRegistryTest extends TestCase
         foreach ([
             fn () => $this->registry->setStatus('demo_group', SiteStatus::Disabled),
             fn () => $this->registry->delete('demo_group'),
-            fn () => $this->registry->update(SiteBuilder::site(['status' => SiteStatus::Active, 'siteaccesses' => [new \Masilia\Contracts\IbexaSites\SiteAccessDefinition('demo', ['eng-GB'], 'demo.example.org')]])),
+            fn () => $this->registry->update(SiteBuilder::site(['status' => SiteStatus::Active, 'siteaccesses' => [new SiteAccessDefinition('demo', ['eng-GB'], 'demo.example.org')]])),
         ] as $change) {
             try {
                 $change();

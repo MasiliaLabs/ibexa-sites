@@ -22,6 +22,18 @@ final readonly class SiteAccessDefinition
     ) {
     }
 
+    /** The language of the siteaccess itself (the first one), "" when it has none */
+    public function language(): string
+    {
+        return $this->languages[0] ?? '';
+    }
+
+    /** The address it answers on, without a trailing slash: "https://demo.example.org" or "https://demo.example.org/fr" */
+    public function url(string $scheme = 'https'): string
+    {
+        return $scheme.'://'.$this->host.($this->uriPrefix !== null ? '/'.trim($this->uriPrefix, '/') : '');
+    }
+
     /** @return array{name: string, languages: list<string>, host: string, uriPrefix: ?string} */
     public function toArray(): array
     {

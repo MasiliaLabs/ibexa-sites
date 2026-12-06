@@ -4,6 +4,14 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+### Added
+- `SiteReader` (`list()`, `find()`, `forSiteaccess()`): the contract for a package that only reads sites, a service of its own. `DoctrineSiteRegistry` implements it too; `SiteRegistry` is unchanged, so a double of it keeps working.
+- `CurrentSite` (`site()`, `siteaccess()`): the site of the request or command that is running. Packages had each written the loop that finds it.
+- `SiteScope` (`run($site, $callback, $siteaccess = null)`): runs code in the scope of a site and restores the caller's, even on an exception (it was written in `ibexa-form`).
+- `SiteAccessDefinition::url()` and `language()`.
+- `Masilia\Contracts\IbexaSites\Testing\InMemorySiteRegistry`: a registry for the tests of a package that reads or changes sites.
+- The README says what is promised beyond the PHP contracts: the settings answered for a site, the policies and the JSON of a site.
+
 ## [0.3.2] - 2026-11-30
 
 ### Fixed
