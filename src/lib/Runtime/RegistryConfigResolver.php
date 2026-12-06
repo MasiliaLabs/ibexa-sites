@@ -14,8 +14,10 @@ use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
 
 /**
  * The settings of the siteaccesses of the active sites that the registry sets: the languages, the directory of the files and the session of each siteaccess (fronts and
- * admins), and for the fronts the root of the tree, the design, the siteaccesses of the translations and the layout of
- * masilia/ibexa-blocks. Everything else comes from the groups of the siteaccess (see DynamicSiteAccessProvider), so
+ * admins), and for the fronts the root of the tree, the design and the siteaccesses of the translations. It answers the name, the
+ * address and the contact of a site in its own namespace (masilia_ibexa_sites). It answers nothing in the namespace of another
+ * package: masilia/ibexa-blocks and masilia/editorial-toolbox read the layout and the admin siteaccess of the site themselves,
+ * through the CurrentSite contract. Everything else comes from the groups of the siteaccess (see DynamicSiteAccessProvider), so
  * this answers "not found" for it, and for every siteaccess the project declares: they are the static resolvers' business.
  *
  * @internal
@@ -87,11 +89,8 @@ final class RegistryConfigResolver implements ConfigResolverInterface, SiteAcces
                 default => null,
             };
         }
-        if ($namespace === 'masilia_editorial_toolbox') {
-            return $paramName === 'admin_siteaccess' && !$isAdmin ? ($site->adminSiteaccesses[0]->name ?? $site->adminSiteaccess) : null;
-        }
         if (($namespace ?? $this->defaultNamespace) !== $this->defaultNamespace) {
-            return $namespace === 'masilia_ibexa_blocks' && $paramName === 'layout_remote_id' && !$isAdmin ? $site->layoutRemoteId : null;
+            return null;
         }
         // What the files and the session of a site are the same for its fronts, its admins and its group.
         if ($paramName === 'var_dir') {

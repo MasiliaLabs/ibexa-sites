@@ -68,6 +68,7 @@ readonly class StaticSites
                 continue;
             }
             $varDir = $this->value('var_dir', $members[0]);
+            // Reads what the project already says, to import it: the registry no longer answers this setting (masilia/ibexa-blocks asks CurrentSite).
             $layout = $this->value('layout_remote_id', $members[0], 'masilia_ibexa_blocks');
             $email = $this->value('site_email', $group, 'app');
             $address = $this->value('site_address', $group, 'app');

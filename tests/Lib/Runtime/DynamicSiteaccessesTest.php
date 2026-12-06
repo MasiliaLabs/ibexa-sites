@@ -40,8 +40,8 @@ final class DynamicSiteaccessesTest extends TestCase
         self::assertSame(['fre-FR', 'eng-GB'], $resolver->getParameter('languages', null, 'demo_fr'), 'the languages of the siteaccess, with its fallback');
         self::assertSame(['name' => 'IBX_SESSION_ID_'.md5('demo_group'), 'cookie_domain' => '.demo.example.org'], $resolver->getParameter('session', null, 'demo'));
         self::assertSame('var/demo', $resolver->getParameter('var_dir', null, 'demo_fr'));
-        self::assertSame('demo_layout_config', $resolver->getParameter('layout_remote_id', 'masilia_ibexa_blocks', 'demo'));
-        self::assertFalse($resolver->hasParameter('layout_remote_id', null, 'demo'), 'the layout is answered in the namespace of masilia/ibexa-blocks only');
+        self::assertFalse($resolver->hasParameter('layout_remote_id', 'masilia_ibexa_blocks', 'demo'), 'the layout is read by masilia/ibexa-blocks through CurrentSite');
+        self::assertFalse($resolver->hasParameter('layout_remote_id', null, 'demo'));
         self::assertFalse($resolver->hasParameter('session', null, 'blog'), 'no cookie domain set: the groups answer');
         self::assertFalse($resolver->hasParameter('var_dir', null, 'blog'), 'no directory set: the project\'s own');
         self::assertSame(500, $resolver->getParameter('content.tree_root.location_id', null, 'demo'));
@@ -59,12 +59,11 @@ final class DynamicSiteaccessesTest extends TestCase
         self::assertSame('contact@demo.example.org', $resolver->getParameter('site_email', 'masilia_ibexa_sites', 'demo'));
         self::assertSame('1 rue Demo, Rabat', $resolver->getParameter('site_address', 'masilia_ibexa_sites', 'demo_group'));
         self::assertFalse($resolver->hasParameter('site_email', 'masilia_ibexa_sites', 'blog'), 'no email set: the project\'s default');
-        self::assertSame('admin_demo', $resolver->getParameter('admin_siteaccess', 'masilia_editorial_toolbox', 'demo'));
-        self::assertFalse($resolver->hasParameter('admin_siteaccess', 'masilia_editorial_toolbox', 'blog'), 'no admin: the project\'s default');
+        self::assertFalse($resolver->hasParameter('admin_siteaccess', 'masilia_editorial_toolbox', 'demo'), 'the toolbox reads the admin of the site through CurrentSite');
         self::assertFalse($resolver->hasParameter('site_url', 'masilia_ibexa_sites', 'admin_demo'), 'the siteaccess of the admin is not a front');
     }
 
-    public function testAnAdminSiteaccessGetsItsLanguagesTheDirectoryAndTheSessionButNeitherTheDesignNorTheRootNorTheLayout(): void
+    public function testAnAdminSiteaccessGetsItsLanguagesTheDirectoryAndTheSessionButNeitherTheDesignNorTheRoot(): void
     {
         $resolver = new RegistryConfigResolver($this->snapshot());
 
@@ -74,7 +73,6 @@ final class DynamicSiteaccessesTest extends TestCase
         foreach (['design', 'content.tree_root.location_id', 'translation_siteaccesses'] as $front) {
             self::assertFalse($resolver->hasParameter($front, null, 'admin_demo'), $front.' is the admin group\'s business');
         }
-        self::assertFalse($resolver->hasParameter('layout_remote_id', 'masilia_ibexa_blocks', 'admin_demo'));
     }
 
     public function testTheGroupOfASiteAnswersWhatItsSiteaccessesShare(): void
@@ -86,7 +84,7 @@ final class DynamicSiteaccessesTest extends TestCase
         self::assertSame(['demo', 'demo_fr'], $resolver->getParameter('translation_siteaccesses', null, 'demo_group'));
         self::assertSame('var/demo', $resolver->getParameter('var_dir', null, 'demo_group'));
         self::assertSame('.demo.example.org', $resolver->getParameter('session', null, 'demo_group')['cookie_domain']);
-        self::assertSame('demo_layout_config', $resolver->getParameter('layout_remote_id', 'masilia_ibexa_blocks', 'demo_group'));
+        self::assertFalse($resolver->hasParameter('layout_remote_id', 'masilia_ibexa_blocks', 'demo_group'));
         self::assertFalse($resolver->hasParameter('languages', null, 'demo_group'), 'the languages are those of a siteaccess');
         self::assertFalse($resolver->hasParameter('design', null, 'off_group'), 'a site that is not served has no scope');
     }
