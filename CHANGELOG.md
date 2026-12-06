@@ -4,6 +4,10 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+The contracts a package that depends on the sites needs are now written down (`SiteReader`, `CurrentSite`, `SiteScope`, a registry for tests). Additive: nothing to change in a project.
+
 ### Changed
 - What the run time caches (the sites, the default siteaccess) expires after an hour even when nobody emptied it, is let go between the messages of a worker (`messenger:consume` no longer keeps a site that was changed), and the reason is logged when the database or the cache cannot be read (it was swallowed).
 - The migrations no longer use `getDatabasePlatform()->getName()` (removed in DBAL 4) nor `ADD COLUMN IF NOT EXISTS` (MariaDB only): they work on MySQL as well as MariaDB, can be replayed, and tell a project on another database that the package keeps its tables for MySQL and MariaDB only. Nothing to run again.
@@ -128,7 +132,8 @@ First release.
 - Commands `masilia:sites:import-static` and `masilia:sites:set-status`.
 - The contracts in `Masilia\Contracts\IbexaSites`.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.2...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.2...0.4.0
 [0.3.2]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...0.3.2
 [0.3.1]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.2.10...0.3.0
