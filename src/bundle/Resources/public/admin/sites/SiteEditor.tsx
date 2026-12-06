@@ -1,24 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { ConfirmDialog } from '@masilia-admin-kit/ConfirmDialog';
-import { Dialog } from '@masilia-admin-kit/Dialog';
-import { DropdownField } from '@masilia-admin-kit/Dropdown';
-import { TextField } from '@masilia-admin-kit/Field';
-import { Section } from '@masilia-admin-kit/Section';
+import {
+    Alert,
+    ConfirmDialog,
+    Dialog,
+    DropdownField,
+    FormError,
+    Muted,
+    Notice,
+    OrderedChoice,
+    Section,
+    Spinner,
+    TextField,
+    UdwPicker,
+    useDebounced,
+} from '@masilia-admin-kit';
 import { isOpen, sectionsWithProblems } from './sections';
-import { messageFor, warningFor } from '@masilia-admin-kit/http';
-import type { FieldProblem } from '@masilia-admin-kit/http';
+import { messageFor, notify, warningFor } from '@masilia-admin-kit/lib';
+import type { FieldProblem } from '@masilia-admin-kit/lib';
 import { Button } from '@masilia-admin-kit/ids';
-import { notify } from '@masilia-admin-kit/notify';
-import { OrderedChoice } from '@masilia-admin-kit/OrderedChoice';
-import { Notice } from '@masilia-admin-kit/Notice';
-import { Spinner } from '@masilia-admin-kit/Spinner';
-import { UdwPicker } from '@masilia-admin-kit/UdwPicker';
-import type { PickedView } from '@masilia-admin-kit/UdwPicker';
-import { useDebounced } from '@masilia-admin-kit/useDebounced';
-import { Alert } from '@masilia-admin-kit/Alert';
-import { FormError } from '@masilia-admin-kit/FormError';
-import { Muted } from '@masilia-admin-kit/Layout';
+import type { PickedView } from '@masilia-admin-kit';
 import { addressLines } from './addresses';
 import type { Api, LocationDto } from './api';
 import { t } from './messages';

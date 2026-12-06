@@ -1,11 +1,9 @@
 import React from 'react';
 
-import { TextField } from '@masilia-admin-kit/Field';
-import { messageFor } from '@masilia-admin-kit/http';
-import type { FieldProblem } from '@masilia-admin-kit/http';
+import { Muted, OrderedChoice, TextField } from '@masilia-admin-kit';
+import { messageFor } from '@masilia-admin-kit/lib';
+import type { FieldProblem } from '@masilia-admin-kit/lib';
 import { Button } from '@masilia-admin-kit/ids';
-import { OrderedChoice } from '@masilia-admin-kit/OrderedChoice';
-import { Muted } from '@masilia-admin-kit/Layout';
 import { addressOf } from './addresses';
 import { t } from './messages';
 import { emptyRow, moveRow, removeRow, updateRow } from './rows';

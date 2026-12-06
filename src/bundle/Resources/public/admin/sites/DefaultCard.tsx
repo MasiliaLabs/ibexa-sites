@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
-import { Alert } from '@masilia-admin-kit/Alert';
-import { FilterButton, FilterCard, FilterSelect } from '@masilia-admin-kit/FilterCard';
-import { Notice } from '@masilia-admin-kit/Notice';
-import { notify } from '@masilia-admin-kit/notify';
+import { Alert, FilterButton, FilterCard, FilterSelect, Notice } from '@masilia-admin-kit';
+import { notify } from '@masilia-admin-kit/lib';
 import type { Api } from './api';
 import { t } from './messages';
 
