@@ -8,24 +8,35 @@ use Masilia\Contracts\IbexaSites\Site;
 use Masilia\Contracts\IbexaSites\SiteAccessDefinition;
 use Masilia\IbexaSites\Persistence\SiteReader;
 use Psr\Cache\CacheItemPoolInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Contracts\Service\ResetInterface;
 use Throwable;
 
 /**
  * The sites that are served, as the run time reads them: once per request from a cache, the database only when the cache is
  * empty or after a write. It never fails: before the table exists (a migration, a cache warm-up) or when the database is not
- * reachable there are simply no sites, and the project's own siteaccesses answer as always.
+ * reachable there are simply no sites (and the reason is logged), and the project's own siteaccesses answer as always.
+ * What it holds in memory is let go between the messages of a worker (`reset()`), and what it caches expires after an hour even if
+ * nobody invalidated it (a server that did not see a write).
  *
  * @internal
  */
-final class SiteSnapshot
+final class SiteSnapshot implements ResetInterface
 {
+    public const int TTL = 3600;
+
     private const string KEY = 'masilia_sites_active';
 
     /** @var list<Site>|null */
     private ?array $active = null;
 
-    public function __construct(private readonly SiteReader $reader, private readonly CacheItemPoolInterface $cache)
+    public function __construct(private readonly SiteReader $reader, private readonly CacheItemPoolInterface $cache, private readonly ?LoggerInterface $logger = null)
     {
+    }
+
+    public function reset(): void
+    {
+        $this->active = null;
     }
 
     /** @return list<Site> */
@@ -40,10 +51,12 @@ final class SiteSnapshot
                 return $this->active = array_map(Site::fromArray(...), array_values($item->get()));
             }
             $active = array_values(array_filter($this->reader->all(), static fn (Site $site): bool => $site->status->isServed()));
-            $this->cache->save($item->set(array_map(static fn (Site $site): array => $site->toArray(), $active)));
+            $this->cache->save($item->set(array_map(static fn (Site $site): array => $site->toArray(), $active))->expiresAfter(self::TTL));
 
             return $this->active = $active;
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            $this->logger?->warning('masilia/ibexa-sites: the sites could not be read, the siteaccesses of the project answer alone: {message}', ['message' => $e->getMessage(), 'exception' => $e]);
+
             return $this->active = [];
         }
     }

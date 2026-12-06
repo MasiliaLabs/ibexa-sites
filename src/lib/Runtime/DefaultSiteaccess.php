@@ -6,7 +6,9 @@ namespace Masilia\IbexaSites\Runtime;
 
 use Masilia\IbexaSites\Persistence\SettingReader;
 use Psr\Cache\CacheItemPoolInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Service\ResetInterface;
 use Throwable;
 
 /**
@@ -15,7 +17,7 @@ use Throwable;
  *
  * @internal
  */
-final class DefaultSiteaccess
+final class DefaultSiteaccess implements ResetInterface
 {
     public const string SETTING = 'default_siteaccess';
     private const string KEY = 'masilia_default_siteaccess';
@@ -30,7 +32,14 @@ final class DefaultSiteaccess
         private readonly CacheItemPoolInterface $cache,
         #[Autowire(param: 'ibexa.site_access.list')]
         private readonly array $static,
+        private readonly ?LoggerInterface $logger = null,
     ) {
+    }
+
+    public function reset(): void
+    {
+        $this->loaded = false;
+        $this->stored = null;
     }
 
     /** The name Ibexa uses as its default: the chosen one if it still exists, else the one the YAML gives. */
@@ -50,12 +59,14 @@ final class DefaultSiteaccess
         try {
             $item = $this->cache->getItem(self::KEY);
             if (!$item->isHit()) {
-                $this->cache->save($item->set($this->settings->value(self::SETTING) ?? ''));
+                $this->cache->save($item->set($this->settings->value(self::SETTING) ?? '')->expiresAfter(SiteSnapshot::TTL));
             }
             $value = (string) $item->get();
 
             return $this->stored = $value === '' ? null : $value;
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            $this->logger?->warning('masilia/ibexa-sites: the default siteaccess could not be read, the compiled one answers: {message}', ['message' => $e->getMessage(), 'exception' => $e]);
+
             return $this->stored = null;
         }
     }

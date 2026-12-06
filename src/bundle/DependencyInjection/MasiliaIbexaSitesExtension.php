@@ -57,6 +57,8 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
 
     public function load(array $configs, ContainerBuilder $container): void
     {
+        $config = $this->processConfiguration(new Configuration(), $configs);
         (new YamlFileLoader($container, new FileLocator(__DIR__.'/../Resources/config')))->load('services.yaml');
+        $container->setAlias('masilia_ibexa_sites.cache', $config['cache_pool']);
     }
 }

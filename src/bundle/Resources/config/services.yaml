@@ -52,13 +52,13 @@ services:
 
     Masilia\IbexaSites\Runtime\SiteSnapshot:
         arguments:
-            $cache: '@cache.app'
+            $cache: '@masilia_ibexa_sites.cache'
         public: true
 
     # The siteaccess that answers when no host matches (see CompiledSiteaccessPass: Ibexa's router and listeners ask it).
     Masilia\IbexaSites\Runtime\DefaultSiteaccess:
         arguments:
-            $cache: '@cache.app'
+            $cache: '@masilia_ibexa_sites.cache'
         public: true
 
     # Ibexa's chain of siteaccess providers: next to the static one of the project.

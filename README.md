@@ -130,6 +130,17 @@ php bin/console masilia:sites:set-status disabled --all
 
 In code, read and write sites through `Masilia\Contracts\IbexaSites\SiteRegistry`; listen to `SiteChanged` to react to a change.
 
+### Several servers, workers
+
+The sites that are served are read from the database once and kept in a cache pool (`cache.app` by default). A write empties it, and an entry also expires after an hour. **If more than one server serves the project, every one must read the same pool** (Redis, for example), or a server that did not see the write keeps the old sites until the hour is over:
+
+```yaml
+masilia_ibexa_sites:
+    cache_pool: cache.redis   # a pool that every server shares
+```
+
+A long-lived worker (`messenger:consume`) lets go of what it knows between two messages. When the database or the cache cannot be read, the sites are simply not served, the siteaccesses of your YAML answer as always, and the reason is written to the log (`masilia/ibexa-sites: the sites could not be read…`).
+
 ### For a package that depends on the sites
 
 Depend on the contracts (`Masilia\Contracts\IbexaSites`), not on the classes behind them. Each one is a public service you can type-hint:

@@ -49,4 +49,22 @@ final class ServicesWiringTest extends TestCase
 
         self::assertEquals(new Reference('event_dispatcher'), $arguments['$events']);
     }
+
+    public function testTheSitesAreCachedInTheCacheAppUnlessThePoolIsConfigured(): void
+    {
+        self::assertSame('cache.app', (string) $this->container->getAlias('masilia_ibexa_sites.cache'));
+
+        $configured = new ContainerBuilder();
+        (new MasiliaIbexaSitesExtension())->load([['cache_pool' => 'cache.redis']], $configured);
+
+        self::assertSame('cache.redis', (string) $configured->getAlias('masilia_ibexa_sites.cache'));
+        self::assertEquals(new Reference('masilia_ibexa_sites.cache'), $configured->getDefinition(\Masilia\IbexaSites\Runtime\SiteSnapshot::class)->getArguments()['$cache']);
+    }
+
+    public function testTheObjectsThatHoldTheSitesAreResetBetweenTheMessagesOfAWorker(): void
+    {
+        foreach ([\Masilia\IbexaSites\Runtime\SiteSnapshot::class, \Masilia\IbexaSites\Runtime\DefaultSiteaccess::class] as $class) {
+            self::assertTrue(is_subclass_of($class, \Symfony\Contracts\Service\ResetInterface::class), $class);
+        }
+    }
 }
