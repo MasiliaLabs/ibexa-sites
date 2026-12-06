@@ -31,6 +31,7 @@ final class DoctrineSiteRegistryTest extends TestCase
     private ?string $default = null;
     private SiteSettings $settings;
     private bool $failOnEvents = false;
+    private bool $failOnlyTheFirstEvent = false;
 
     protected function setUp(): void
     {
@@ -41,9 +42,14 @@ final class DoctrineSiteRegistryTest extends TestCase
         (new SchemaTool($entities))->createSchema([$entities->getClassMetadata(SiteRecord::class)]);
         $this->events = [];
         $this->failOnEvents = false;
+        $this->failOnlyTheFirstEvent = false;
         $dispatcher = $this->createMock(EventDispatcherInterface::class);
         $dispatcher->method('dispatch')->willReturnCallback(function (object $event): object {
             if ($this->failOnEvents) {
+                if ($this->failOnlyTheFirstEvent) {
+                    $this->failOnEvents = false;
+                }
+
                 throw new RuntimeException('the role refused');
             }
             $this->events[] = $event;
@@ -88,6 +94,56 @@ final class DoctrineSiteRegistryTest extends TestCase
         }
 
         self::assertEquals($site, $this->registry->find('demo_group'), 'the stored site is the one it was');
+    }
+
+    public function testASiteWhoseCreationFailsToBeAnnouncedIsNotKept(): void
+    {
+        $this->failOnEvents = true;
+
+        try {
+            $this->registry->create(SiteBuilder::site(['adminSiteaccess' => 'admin']));
+            self::fail('the failure goes on');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('was not created: the role refused', $e->getMessage());
+        }
+
+        self::assertNull($this->registry->find('demo_group'), 'no half-created site stays');
+        self::assertSame([], $this->registry->list());
+    }
+
+    public function testASiteWhoseDeletionFailsToBeAnnouncedComesBack(): void
+    {
+        $site = SiteBuilder::site(['adminSiteaccess' => 'admin']);
+        $this->registry->create($site);
+        $this->failOnEvents = true;
+
+        try {
+            $this->registry->delete('demo_group');
+            self::fail('the failure goes on');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('was not deleted: the role refused', $e->getMessage());
+        }
+
+        self::assertEquals($site, $this->registry->find('demo_group'), 'the site is still there, as it was');
+    }
+
+    public function testAnUndoneWriteIsAnnouncedSoThatTheCachesLetGo(): void
+    {
+        $site = SiteBuilder::site(['adminSiteaccess' => 'admin']);
+        $this->registry->create($site);
+        $this->events = [];
+        $this->failOnEvents = true;
+        $this->failOnlyTheFirstEvent = true;
+
+        try {
+            $this->registry->update(SiteBuilder::site(['adminSiteaccess' => 'admin', 'name' => 'Renamed']));
+            self::fail('the failure goes on');
+        } catch (RuntimeException) {
+        }
+
+        self::assertCount(1, $this->events, 'the way back is announced');
+        self::assertSame('Renamed', $this->events[0]->before?->name);
+        self::assertSame('Demo', $this->events[0]->after?->name);
     }
 
     public function testTheSiteOfASiteaccessIsFoundWhateverItsStatusAndKind(): void

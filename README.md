@@ -29,6 +29,7 @@ In Ibexa, a site is a siteaccess group written in YAML: adding a site means edit
 
 - PHP 8.3 or later
 - Ibexa 5.0 (Symfony 7.4)
+- **MySQL or MariaDB** (the two tables are written for them: on another database the migrations stop with a message that says so)
 - Node.js 24 and Yarn, to build the admin assets with the Ibexa Encore setup of your project
 
 Installed with it by Composer:

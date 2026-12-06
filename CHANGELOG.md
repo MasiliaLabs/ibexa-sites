@@ -7,6 +7,9 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 ### Changed
 - What the run time caches (the sites, the default siteaccess) expires after an hour even when nobody emptied it, is let go between the messages of a worker (`messenger:consume` no longer keeps a site that was changed), and the reason is logged when the database or the cache cannot be read (it was swallowed).
 
+- The migrations no longer use `getDatabasePlatform()->getName()` (removed in DBAL 4) nor `ADD COLUMN IF NOT EXISTS` (MariaDB only): they work on MySQL as well as MariaDB, can be replayed, and tell a project on another database that the package keeps its tables for MySQL and MariaDB only. Nothing to run again.
+- A site whose creation or deletion cannot be announced (the Anonymous role refused it, say) is no longer left half done: it is not kept (created) or comes back (deleted), as a change already was, and the way back is announced so that the caches let go of it.
+
 ### Added
 - `SiteReader` (`list()`, `find()`, `forSiteaccess()`): the contract for a package that only reads sites, a service of its own. `DoctrineSiteRegistry` implements it too; `SiteRegistry` is unchanged, so a double of it keeps working.
 - `CurrentSite` (`site()`, `siteaccess()`): the site of the request or command that is running. Packages had each written the loop that finds it.

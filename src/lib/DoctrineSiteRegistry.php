@@ -72,9 +72,18 @@ readonly class DoctrineSiteRegistry implements SiteRegistry, SiteReaderContract
     {
         $this->validator->validate($site, $this->list(), true);
 
-        $this->entities->persist(new SiteRecord($site));
+        $record = new SiteRecord($site);
+        $this->entities->persist($record);
         $this->entities->flush();
-        $this->events->dispatch(new SiteChanged(null, $site));
+        try {
+            $this->events->dispatch(new SiteChanged(null, $site));
+        } catch (Throwable $e) {
+            $this->entities->remove($record);
+            $this->entities->flush();
+            $this->announceBack($site, null);
+
+            throw new RuntimeException(sprintf('The site "%s" was not created: %s', $site->identifier, $e->getMessage()), 0, $e);
+        }
 
         return $site;
     }
@@ -121,8 +130,22 @@ readonly class DoctrineSiteRegistry implements SiteRegistry, SiteReaderContract
         } catch (Throwable $e) {
             $record->apply($before);
             $this->entities->flush();
+            $this->announceBack($after, $before);
 
             throw new RuntimeException(sprintf('The site "%s" was not changed: %s', $after->identifier, $e->getMessage()), 0, $e);
+        }
+    }
+
+    /**
+     * A write was undone: say so, so that what holds a copy of the site (the cache of the run time) lets go of it. Best effort: the
+     * failure that made us undo it may still be there, and it is the one the caller is told about.
+     */
+    private function announceBack(?Site $from, ?Site $to): void
+    {
+        try {
+            $this->events->dispatch(new SiteChanged($from, $to));
+        } catch (Throwable) {
+            // The original failure is reported.
         }
     }
 
@@ -134,7 +157,15 @@ readonly class DoctrineSiteRegistry implements SiteRegistry, SiteReaderContract
 
         $this->entities->remove($record);
         $this->entities->flush();
-        $this->events->dispatch(new SiteChanged($before, null));
+        try {
+            $this->events->dispatch(new SiteChanged($before, null));
+        } catch (Throwable $e) {
+            $this->entities->persist(new SiteRecord($before));
+            $this->entities->flush();
+            $this->announceBack(null, $before);
+
+            throw new RuntimeException(sprintf('The site "%s" was not deleted: %s', $before->identifier, $e->getMessage()), 0, $e);
+        }
     }
 
     /**
