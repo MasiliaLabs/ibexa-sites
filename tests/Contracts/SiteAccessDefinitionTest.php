@@ -14,6 +14,7 @@ final class SiteAccessDefinitionTest extends TestCase
         self::assertSame('https://demo.example.org', (new SiteAccessDefinition('demo', ['eng-GB'], 'demo.example.org'))->url());
         self::assertSame('https://demo.example.org/fr', (new SiteAccessDefinition('demo_fr', ['fre-FR'], 'demo.example.org', 'fr'))->url());
         self::assertSame('https://demo.example.org/fr', (new SiteAccessDefinition('demo_fr', ['fre-FR'], 'demo.example.org', '/fr/'))->url(), 'slashes around the prefix are not doubled');
+        self::assertSame('https://demo.example.org', (new SiteAccessDefinition('demo', ['eng-GB'], 'demo.example.org', '/'))->url(), 'a prefix that is only slashes is none');
         self::assertSame('http://demo.test', (new SiteAccessDefinition('demo', ['eng-GB'], 'demo.test'))->url('http'));
     }
 

@@ -25,9 +25,10 @@ final class Version20261116000000 extends AbstractMigration
         $this->abortIf(!$this->connection->getDatabasePlatform() instanceof AbstractMySQLPlatform, 'masilia/ibexa-sites keeps its tables for MySQL and MariaDB only: it cannot create them on this platform.');
 
         // `ADD COLUMN IF NOT EXISTS` is MariaDB's: the schema says what is there, which MySQL understands too.
-        $table = $schema->getTable('masilia_site');
+        // On a new database (`--dry-run`, `--write-sql`) the table is not there yet: the columns are to be added.
+        $table = $schema->hasTable('masilia_site') ? $schema->getTable('masilia_site') : null;
         foreach (['email', 'address'] as $column) {
-            if (!$table->hasColumn($column)) {
+            if ($table === null || !$table->hasColumn($column)) {
                 $this->addSql(sprintf('ALTER TABLE masilia_site ADD COLUMN %s VARCHAR(255) DEFAULT NULL', $column));
             }
         }
@@ -35,9 +36,9 @@ final class Version20261116000000 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $table = $schema->getTable('masilia_site');
+        $table = $schema->hasTable('masilia_site') ? $schema->getTable('masilia_site') : null;
         foreach (['email', 'address'] as $column) {
-            if ($table->hasColumn($column)) {
+            if ($table !== null && $table->hasColumn($column)) {
                 $this->addSql(sprintf('ALTER TABLE masilia_site DROP COLUMN %s', $column));
             }
         }

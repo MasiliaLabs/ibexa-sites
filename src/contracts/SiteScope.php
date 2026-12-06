@@ -12,9 +12,13 @@ namespace Masilia\Contracts\IbexaSites;
 interface SiteScope
 {
     /**
-     * @param callable():mixed $callback
-     * @param string|null      $siteaccess The siteaccess of the site to run in; its first front siteaccess when null. When the
-     *                                     site has none that Ibexa knows, the callback runs in the current scope
+     * @template T
+     *
+     * @param callable():T $callback
+     * @param string|null  $siteaccess The siteaccess of the site to run in; its first front siteaccess when null. When the
+     *                                 site has none that Ibexa knows, the callback runs in the current scope
+     *
+     * @return T
      */
     public function run(Site $site, callable $callback, ?string $siteaccess = null): mixed;
 }

@@ -31,7 +31,9 @@ final readonly class SiteAccessDefinition
     /** The address it answers on, without a trailing slash: "https://demo.example.org" or "https://demo.example.org/fr" */
     public function url(string $scheme = 'https'): string
     {
-        return $scheme.'://'.$this->host.($this->uriPrefix !== null ? '/'.trim($this->uriPrefix, '/') : '');
+        $prefix = trim($this->uriPrefix ?? '', '/');
+
+        return $scheme.'://'.$this->host.($prefix !== '' ? '/'.$prefix : '');
     }
 
     /** @return array{name: string, languages: list<string>, host: string, uriPrefix: ?string} */
