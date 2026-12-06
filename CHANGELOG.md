@@ -4,6 +4,18 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First stable version. What a project and the packages that depend on the sites can rely on, and what the next 1.x keep: the contracts (`src/contracts`: `SiteRegistry`, `SiteReader`, `CurrentSite`, `SiteScope`, the value objects and the events), the settings the registry answers (`masilia_ibexa_sites.site_name`, `site_url`, `site_email`, `site_address`, and Ibexa's own `design`, `languages`, `content.tree_root.location_id`, `translation_siteaccesses`, `var_dir`, `session`), the policies, the console commands and the JSON of a site. The classes of `src/lib` and `src/bundle` are `@internal`. See [UPGRADE.md](UPGRADE.md) to move from 0.4.
+
+### Removed
+- **Breaking:** the registry no longer answers `masilia_ibexa_blocks.layout_remote_id` nor `masilia_editorial_toolbox.admin_siteaccess`. Those packages read the layout and the admin siteaccess of the site themselves, through `CurrentSite` (`masilia/ibexa-blocks` 0.13, `masilia/editorial-toolbox` 1.0): the package that owns a setting reads where it comes from, and this one has no knowledge of the others. The package refuses (`conflict`) an older `masilia/ibexa-blocks` or `masilia/editorial-toolbox`, which would have lost the value without a word.
+
+### Changed
+- **Breaking:** requires `masilia/ibexa-admin-kit` `^1.0` (it was `^0.2`). Update the two together. The admin scripts import the kit from its entry points; nothing changes on the page.
+- Requires PHP `^8.3` (it was `>=8.3`, which also allowed PHP 9). The tools of the CI come from Packagist (`masilia/ibexa-dev-tools` `^1.0`: no `repositories` entry is left), the shared workflows are pinned to a tag, and the tests of the admin scripts run against the kit that Composer resolves, not a clone of it. The comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks without saying so.
+- Docs: the update of the Anonymous role when a site is activated or disabled is made with the permissions of the system, not of the editor: that is on purpose, and the README says so.
+
 ## [0.4.0] - 2026-12-06
 
 The contracts a package that depends on the sites needs are now written down (`SiteReader`, `CurrentSite`, `SiteScope`, a registry for tests). Additive: nothing to change in a project.
@@ -132,7 +144,8 @@ First release.
 - Commands `masilia:sites:import-static` and `masilia:sites:set-status`.
 - The contracts in `Masilia\Contracts\IbexaSites`.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.4.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.4.0...1.0.0
 [0.4.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.2...0.4.0
 [0.3.2]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...0.3.2
 [0.3.1]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.0...0.3.1

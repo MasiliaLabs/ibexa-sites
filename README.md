@@ -18,11 +18,11 @@ In Ibexa, a site is a siteaccess group written in YAML: adding a site means edit
 
 - **A registry of sites** (`masilia_site` table): each site has a name, a root location, a design, its front siteaccesses (host, optional path prefix such as `/fr`, languages in fallback order), its admin siteaccesses, an optional base group it takes its settings from, a directory for its files, the domain of its session cookie, the remote id of its layout, and a contact email and address.
 - **Served at run time**: a matcher answers by host and prefix, the siteaccess provider, the groups, the default siteaccess, the session and the per-siteaccess settings (languages, root, design, translations) are completed from the registry.
-- **Draft, active, disabled**: a draft is never served. Activating a site serves its hosts and lets visitors in (the Anonymous role is updated); disabling it takes them out. A site that holds the default siteaccess cannot be disabled or deleted.
+- **Draft, active, disabled**: a draft is never served. Activating a site serves its hosts and lets visitors in (the Anonymous role is updated, and that update is made with the permissions of the system, not of the editor who clicked: that is deliberate, since an editor who may activate a site, `masilia_site/manage`, is trusted with who sees it); disabling it takes them out. A site that holds the default siteaccess cannot be disabled or deleted.
 - **Checked field by field**: names, hosts, prefixes, languages, addresses taken by another site or by your YAML, the cookie domain that must cover every host of the site. A cookie domain that also reaches another site is a **warning**, not a refusal.
 - **An admin page** (`/sites`), built with React and the Ibexa Universal Discovery Widget: a filterable list, a side panel to edit, live validation, confirmation before activating or deleting, and a card for the default siteaccess.
 - **A JSON API** under `/api/masilia/sites` (admin siteaccesses only, CSRF-protected) and the policies `masilia_site/view` and `masilia_site/manage`, given by role.
-- **Settings for the other packages**: the registry answers `site_name`, `site_url`, `site_email` and `site_address` in the `masilia_ibexa_sites` namespace of the configuration resolver, the layout of the site for `masilia/ibexa-blocks`, and the admin siteaccess of the site for `masilia/editorial-toolbox`.
+- **Settings for the other packages**: the registry answers `site_name`, `site_url`, `site_email` and `site_address` in the `masilia_ibexa_sites` namespace of the configuration resolver. The layout of a site (`masilia/ibexa-blocks`) and its admin siteaccess (`masilia/editorial-toolbox`) are not answered here any more: those packages read them from the `CurrentSite` contract.
 - **Contracts** (`Masilia\Contracts\IbexaSites`): `SiteRegistry`, `Site`, `SiteAccessDefinition`, `SiteStatus`, `Problem`, `SiteOptions`, `SiteSettings` and the `SiteChanged` event, for packages that work with sites.
 
 ## Requirements
@@ -38,7 +38,7 @@ Installed with it by Composer:
 
 Works better with (optional):
 
-- [`masilia/ibexa-blocks`](https://github.com/MasiliaLabs/ibexa-blocks) uses the layout of each site
+- [`masilia/ibexa-blocks`](https://github.com/MasiliaLabs/ibexa-blocks) uses the layout of each site (0.13 or later: it reads it through `CurrentSite`)
 - [`masilia/editorial-toolbox`](https://github.com/MasiliaLabs/editorial-toolbox) finds the admin siteaccess of each site
 - [`masilia/ibexa-ai-craft`](https://github.com/MasiliaLabs/ibexa-ai-craft) the assistant creates and changes sites
 
@@ -156,7 +156,7 @@ Depend on the contracts (`Masilia\Contracts\IbexaSites`), not on the classes beh
 
 In your tests, `Masilia\Contracts\IbexaSites\Testing\InMemorySiteRegistry` is a registry that holds the sites you give it (it is a `SiteRegistry` and a `SiteReader`; it checks only that an identifier is unique).
 
-**What else is promised**, beyond the PHP contracts: the settings the registry answers for a siteaccess of a site (`masilia_ibexa_sites.site_name`, `site_url`, `site_email`, `site_address`; `masilia_ibexa_blocks.layout_remote_id`; `masilia_editorial_toolbox.admin_siteaccess`; and Ibexa's own `design`, `languages`, `content.tree_root.location_id`, `translation_siteaccesses`, `var_dir`, `session`), the policies `masilia_site/view` and `masilia_site/manage`, and the JSON of a site, which is `Site::toArray()` (`GET /api/masilia/sites/data`). The other routes of `/api/masilia/sites` serve the admin page.
+**What else is promised**, beyond the PHP contracts: the settings the registry answers for a siteaccess of a site (`masilia_ibexa_sites.site_name`, `site_url`, `site_email`, `site_address`; and Ibexa's own `design`, `languages`, `content.tree_root.location_id`, `translation_siteaccesses`, `var_dir`, `session`), the policies `masilia_site/view` and `masilia_site/manage`, and the JSON of a site, which is `Site::toArray()` (`GET /api/masilia/sites/data`). The other routes of `/api/masilia/sites` serve the admin page.
 
 ## Tests
 
