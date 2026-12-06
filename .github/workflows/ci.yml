@@ -7,7 +7,7 @@ on:
 
 jobs:
     php:
-        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@main
+        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@1.0.2
         with:
             extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
 
@@ -18,16 +18,17 @@ jobs:
             run:
                 working-directory: src/bundle/Resources/public/admin
         env:
-            MASILIA_ADMIN_KIT: ${{ github.workspace }}/ibexa-admin-kit/src/bundle/Resources/public/admin
+            # The kit that Composer resolves for the constraint of composer.json (the version the package says it works with), not a clone.
+            MASILIA_ADMIN_KIT: ${{ github.workspace }}/vendor/masilia/ibexa-admin-kit/src/bundle/Resources/public/admin
         steps:
             - uses: actions/checkout@v4
-            # The components of the admin: the sources of masilia/ibexa-admin-kit, next to this repository.
-            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
               with:
-                  repository: MasiliaLabs/ibexa-admin-kit
-                  # A tag of the kit, not its main branch: the CI tests the version that the package says it works with. Move it when the kit does.
-                  ref: 1.0.0-rc.1
-                  path: ibexa-admin-kit
+                  php-version: '8.3'
+                  coverage: none
+            # Only the kit is needed: its sources are what the tests import. Plugins and scripts of the other dependencies are not run.
+            - run: composer install --no-dev --no-interaction --no-progress --no-plugins --no-scripts --ignore-platform-reqs
+              working-directory: ${{ github.workspace }}
             - uses: actions/setup-node@v4
               with:
                   node-version: '24'

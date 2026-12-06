@@ -25,20 +25,14 @@
         "security": "https://github.com/MasiliaLabs/ibexa-sites/security/policy"
     },
     "type": "ibexa-bundle",
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/MasiliaLabs/ibexa-dev-tools"
-        }
-    ],
     "require": {
-        "php": ">=8.3",
+        "php": "^8.3",
         "doctrine/doctrine-bundle": "^2.13",
         "doctrine/doctrine-migrations-bundle": "^3.4",
         "doctrine/orm": "^2.20 || ^3.0",
         "ibexa/admin-ui": "^5.0",
         "ibexa/core": "^5.0",
-        "masilia/ibexa-admin-kit": "^0.2",
+        "masilia/ibexa-admin-kit": "^1.0",
         "psr/cache": "^3.0",
         "psr/event-dispatcher": "^1.0",
         "psr/log": "^3.0",
@@ -54,7 +48,7 @@
         "symfony/security-csrf": "^7.4"
     },
     "require-dev": {
-        "masilia/ibexa-dev-tools": "^0.2",
+        "masilia/ibexa-dev-tools": "^1.0",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5",
         "symfony/cache": "^7.4"
@@ -84,12 +78,16 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "1.0.x-dev"
         }
     },
+    "conflict": {
+        "masilia/editorial-toolbox": "<1.0",
+        "masilia/ibexa-blocks": "<0.13"
+    },
     "suggest": {
-        "masilia/editorial-toolbox": "Gives the in-context editing toolbox the admin siteaccess of each site",
+        "masilia/editorial-toolbox": "The in-context editing toolbox reads the admin siteaccess of each site (1.0 or later)",
         "masilia/ibexa-ai-craft": "The assistant creates and changes sites (site.* capabilities)",
-        "masilia/ibexa-blocks": "Gives each site its layout (masilia_ibexa_blocks.layout_remote_id) from the registry"
+        "masilia/ibexa-blocks": "Each site has its layout from the registry (0.13 or later)"
     }
 }
