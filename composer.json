@@ -78,12 +78,13 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "1.0.x-dev"
+            "dev-main": "1.1.x-dev"
         }
     },
     "conflict": {
         "masilia/editorial-toolbox": "<1.0",
-        "masilia/ibexa-blocks": "<0.13"
+        "masilia/ibexa-blocks": "<0.13",
+        "masilia/ibexa-consent": "<1.1"
     },
     "suggest": {
         "masilia/editorial-toolbox": "The in-context editing toolbox reads the admin siteaccess of each site (1.0 or later)",

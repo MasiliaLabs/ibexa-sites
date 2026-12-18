@@ -67,4 +67,14 @@ final class ServicesWiringTest extends TestCase
             self::assertTrue(is_subclass_of($class, \Symfony\Contracts\Service\ResetInterface::class), $class);
         }
     }
+
+    public function testTheSiteLimitationIsRegisteredOnceForTheRoleEditorAndTheCheck(): void
+    {
+        $type = $this->container->getDefinition(\Masilia\Bundle\IbexaSites\Security\Limitation\SiteLimitationType::class);
+        self::assertSame([['alias' => 'Site']], $type->getTag('ibexa.permissions.limitation_type'));
+
+        $mapper = $this->container->getDefinition(\Masilia\Bundle\IbexaSites\Security\Limitation\SiteLimitationMapper::class);
+        self::assertSame([['limitationType' => 'Site']], $mapper->getTag('ibexa.admin_ui.limitation.mapper.form'));
+        self::assertSame([['limitationType' => 'Site']], $mapper->getTag('ibexa.admin_ui.limitation.mapper.value'));
+    }
 }

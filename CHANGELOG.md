@@ -4,6 +4,15 @@ All notable changes to `masilia/ibexa-sites` are documented here. The format fol
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- The limitation **Site** of a role, for every package that gives a function limited to some sites of the registry (cookie consent, SEO…): its type, its mapper in the role editor and the block that shows its value. Ibexa keeps one limitation type per name, so it lives here and the packages share it. A package checks a site with `Masilia\Contracts\IbexaSites\SiteResource` (`PermissionResolver::canUser('module', 'function', new SiteResource($site->identifier))`).
+
+### Changed
+- The package refuses (`conflict`) `masilia/ibexa-consent` older than 1.1, which registers a limitation of the same name of its own: with both, one of the two would be the one Ibexa uses and the other would fail to check its sites. Update the two together.
+- The CI uses `masilia/ibexa-dev-tools` 1.0.7, which ignores the ten advisories of `api-platform/core` 4.1 that `ibexa/rest` pins (Composer refused to resolve otherwise); the job of the admin scripts ignores them too.
+
 ## [1.0.0] - 2026-12-06
 
 First stable version. What a project and the packages that depend on the sites can rely on, and what the next 1.x keep: the contracts (`src/contracts`: `SiteRegistry`, `SiteReader`, `CurrentSite`, `SiteScope`, the value objects and the events), the settings the registry answers (`masilia_ibexa_sites.site_name`, `site_url`, `site_email`, `site_address`, and Ibexa's own `design`, `languages`, `content.tree_root.location_id`, `translation_siteaccesses`, `var_dir`, `session`), the policies, the console commands and the JSON of a site. The classes of `src/lib` and `src/bundle` are `@internal`. See [UPGRADE.md](UPGRADE.md) to move from 0.4.
@@ -144,7 +153,8 @@ First release.
 - Commands `masilia:sites:import-static` and `masilia:sites:set-status`.
 - The contracts in `Masilia\Contracts\IbexaSites`.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-sites/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.4.0...1.0.0
 [0.4.0]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.2...0.4.0
 [0.3.2]: https://github.com/MasiliaLabs/ibexa-sites/compare/0.3.1...0.3.2

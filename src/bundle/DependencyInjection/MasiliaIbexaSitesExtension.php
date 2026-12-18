@@ -48,6 +48,10 @@ final class MasiliaIbexaSitesExtension extends Extension implements PrependExten
                 'masilia_site_layout' => ['multiple' => false, 'allowed_content_types' => ['layout_config'], 'allow_confirmation' => true, 'allow_redirects' => false],
             ]]]],
         ]);
+        // The role pages of the admin show the value of a limitation with a block named after it: the one of the "Site" limitation is here.
+        $container->prependExtensionConfig('ibexa', ['system' => ['default' => ['limitation_value_templates' => [
+            ['template' => '@ibexadesign/limitation/masilia_site_limitation_value.html.twig', 'priority' => 0],
+        ]]]]);
         $container->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [
                 'Masilia\\Bundle\\IbexaSites\\Migrations' => __DIR__.'/../Migrations',
