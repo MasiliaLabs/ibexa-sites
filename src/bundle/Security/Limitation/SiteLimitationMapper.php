@@ -20,6 +20,7 @@ final class SiteLimitationMapper extends MultipleSelectionBasedMapper implements
     {
     }
 
+    /** @return array<string, string> the name of each site, by identifier */
     protected function getSelectionChoices(): array
     {
         $choices = [];
