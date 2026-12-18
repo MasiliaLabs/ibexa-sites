@@ -12,8 +12,8 @@ use Ibexa\Contracts\Core\Repository\Values\User\UserReference;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Base\Exceptions\InvalidArgumentType;
 use Ibexa\Core\FieldType\ValidationError;
-use Masilia\Contracts\IbexaSites\SiteResource;
 use Masilia\Contracts\IbexaSites\SiteRegistry;
+use Masilia\Contracts\IbexaSites\SiteResource;
 
 /**
  * "Site": a role gives a function of a package (cookie consent, SEO…) on some sites of the registry only. It is checked on a
